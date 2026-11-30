@@ -942,6 +942,8 @@ class AllstarManager:
         self._last_text_frames = []   # rolling buffer of last 20 TEXT frames for debug
         self._node_poll_stop   = threading.Event()
         self._ami_last_error   = ''
+        self._last_node        = None  # node used in last connect(); used for auto-reconnect
+        self._user_disconnect  = False # True when disconnect() was called by the user
 
     def _node_poll_loop(self, node: str):
         """Poll connected nodes via Asterisk AMI every 10 seconds."""
@@ -1177,12 +1179,27 @@ class AllstarManager:
                             nodes.append({'node': m.group(2), 'mode': m.group(1).upper()})
                     self.linked_nodes = nodes
 
+    def _on_state_change(self, state, msg):
+        """IAX2 state callback — push SSE update and schedule auto-reconnect on drop."""
+        push_event({'event': 'allstar_state', **self.status})
+        if state in ('idle', 'error') and not self._user_disconnect and self._last_node:
+            app.logger.warning(f'Allstar: connection dropped ({state}: {msg}), reconnecting in 10s')
+            def _reconnect():
+                time.sleep(10)
+                if not self._user_disconnect and (not self.client or
+                        self.client.state not in ('connecting', 'connected')):
+                    app.logger.warning(f'Allstar: auto-reconnecting to {self._last_node}')
+                    self.connect(self._last_node)
+            threading.Thread(target=_reconnect, daemon=True, name='allstar-reconnect').start()
+
     def connect(self, node=None):
         if self.client and self.client.state in ('connecting', 'connected'):
             return False, 'Already connected'
         node = str(node or ALLSTAR_NODE).strip()
         if not node:
             return False, 'No node number configured'
+        self._last_node       = node
+        self._user_disconnect = False
         self.linked_nodes  = []
         self.lstats_links  = []
         self._set_direct_links([])
@@ -1192,6 +1209,7 @@ class AllstarManager:
         )
         self.client.on_audio(self._on_audio)
         self.client.on_text(self._on_text)
+        self.client.on_state_change(self._on_state_change)
         self.client.connect()
         t = threading.Thread(target=self._node_poll_loop, args=(node,),
                              daemon=True, name='allstar-node-poll')
@@ -1199,6 +1217,7 @@ class AllstarManager:
         return True, f'Connecting to node {node}...'
 
     def disconnect(self):
+        self._user_disconnect = True
         self._node_poll_stop.set()
         if self.client:
             self.client.disconnect()

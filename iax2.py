@@ -131,6 +131,7 @@ class IAX2Client:
         self.error_msg = ''
         self.last_rx   = 0.0     # wall time of last received packet
         self.rx_frames = 0       # total frames received this connection
+        self._last_pong = 0.0    # wall time of last PONG (or ACCEPT) from server
 
         self._audio_cbs = []
         self._state_cbs = []
@@ -431,9 +432,17 @@ class IAX2Client:
         last_ping = time.time()
         while self._running:
             now = time.time()
-            if self.state == 'connected' and now - last_ping > 20:
-                self._send_iax(self.IAX_PING)
-                last_ping = now
+            if self.state == 'connected':
+                if now - last_ping > 20:
+                    self._send_iax(self.IAX_PING)
+                    last_ping = now
+                # If we haven't received a PONG in 3 × the ping interval the
+                # server is gone — HANGUP was likely dropped over UDP.
+                if self._last_pong > 0 and now - self._last_pong > 60:
+                    log.warning('IAX2: keepalive timeout — no PONG in 60s, disconnecting')
+                    self._running = False
+                    self._set_state('error', 'Keepalive timeout')
+                    break
 
             try:
                 data, _ = self._sock.recvfrom(4096)
@@ -455,7 +464,7 @@ class IAX2Client:
 
         self._running = False
         if self.state == 'connected':
-            self._set_state('idle')
+            self._set_state('idle', 'Connection lost')
 
     def _handle_full(self, data):
         f = self._parse_full(data)
@@ -504,6 +513,7 @@ class IAX2Client:
 
             elif sub == self.IAX_ACCEPT:
                 self._send_iax(self.IAX_ACK)
+                self._last_pong = time.time()
                 self._set_state('connected')
                 log.info(f'IAX2: connected to node {self.node}')
 
@@ -552,6 +562,7 @@ class IAX2Client:
             elif sub == self.IAX_PONG:
                 # Asterisk 18+ treats PONG as reliable — must ACK it
                 self._send_iax(self.IAX_ACK)
+                self._last_pong = time.time()
 
             elif sub != self.IAX_INVAL:
                 log.debug(f'IAX2: unhandled IAX sub=0x{sub:02x}, sending ACK')
