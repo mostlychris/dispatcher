@@ -3389,15 +3389,6 @@ HTML = '''
                                 <span id="trVolDisplay" style="font-size:10px;color:#888;width:28px;text-align:right;">100%</span>
                             </div>
                         </div>
-                        <!-- Blocked / Avoided channels -->
-                        <div id="trModalAvoidedWrap" style="flex-shrink:0;margin-bottom:6px;">
-                            <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
-                                <span style="font-size:9px;color:#556;letter-spacing:1px;text-transform:uppercase;">Blocked / Avoided</span>
-                                <span id="trModalAvoidedCount" style="font-size:9px;color:#555;font-family:monospace;"></span>
-                                <button onclick="renderTrAvoided()" style="background:none;border:none;color:#445;font-size:10px;cursor:pointer;padding:0;margin-left:auto;" title="Refresh">↻</button>
-                            </div>
-                            <div id="trModalAvoidedList" style="display:flex;flex-wrap:wrap;gap:4px;max-height:90px;overflow-y:auto;"></div>
-                        </div>
                         <!-- Call log -->
                         <div style="overflow-y:auto;flex:1;min-height:0;" id="trCallLog">
                             <div class="qt-empty">No calls received yet</div>
@@ -7091,55 +7082,6 @@ registerProcessor('pcm-ring-processor', PCMRingProcessor);
             if (mLockedTgBadge && lockedTg) mLockedTgBadge.style.display = lockedTg.style.display === 'none' ? 'none' : '';
         }
 
-        function renderTrAvoided() {
-            var el    = document.getElementById('trModalAvoidedList');
-            var cntEl = document.getElementById('trModalAvoidedCount');
-            if (!el) return;
-            var now   = Date.now();
-            var items = Object.entries(_trDisabled).filter(function(e) { return !!e[1]; });
-            var active = items.filter(function(e) {
-                var v = e[1];
-                if (v === true) return true;
-                if (v === 'avoided') return true;
-                if (typeof v === 'number') return v > now;
-                return false;
-            });
-            if (cntEl) cntEl.textContent = active.length ? '(' + active.length + ')' : '';
-            if (!active.length) {
-                el.innerHTML = '<span style="font-size:10px;color:#333;padding:4px 2px;">None</span>';
-                return;
-            }
-            var html = '';
-            active.forEach(function(e) {
-                var key = e[0], v = e[1];
-                var parts = key.split(':');
-                var sys = parts[0], tgId = parts.slice(1).join(':');
-                var label = tgId;
-                // Try to get a name from loaded console TG data
-                if (_trConsoleTgs && _trConsoleTgs[sys]) {
-                    var found = (_trConsoleTgs[sys] || []).find(function(t) { return String(t.id) === tgId; });
-                    if (found) label = (found.label || found.description || found.tag || tgId);
-                }
-                var stateLabel = '';
-                if (v === true) stateLabel = 'blocked';
-                else if (v === 'avoided') stateLabel = '∞';
-                else if (typeof v === 'number') stateLabel = _fmtAvoidRemaining(v) || 'exp';
-                var cls = (v === 'avoided') ? 'avoided' : (typeof v === 'number') ? 'avoided-timed' : 'disabled';
-                html += '<button class="tr-tg-btn ' + cls + '" onclick="trUnblockKey(' + JSON.stringify(key) + ')" ' +
-                        'title="' + escHtml(key) + ' — click to unblock" style="font-size:10px;">' +
-                        '<span class="tr-tg-btn-name">' + escHtml(label) + '</span>' +
-                        '<span class="tr-tg-btn-num">' + (stateLabel ? '🚫 ' + stateLabel : '') + '</span>' +
-                        '</button>';
-            });
-            el.innerHTML = html;
-        }
-
-        function trUnblockKey(key) {
-            delete _trDisabled[key];
-            delete _trAvoidLevelMap[key];
-            _saveTrDisabled();
-            renderTrAvoided();
-        }
 
         // ---- Modals ----
         function openTrModal() {
@@ -7150,8 +7092,7 @@ registerProcessor('pcm-ring-processor', PCMRingProcessor);
             _updateTrNormBtn();
             _trSystemFilterChanged();  // populate TG dropdown on open
             _syncTrModalControls();
-            renderTrAvoided();
-            _trModalInterval = setInterval(function() { _syncTrModalControls(); renderTrAvoided(); }, 1000);
+            _trModalInterval = setInterval(_syncTrModalControls, 1000);
         }
         function closeTrModal() {
             document.getElementById('trModal').style.display = 'none';
