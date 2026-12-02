@@ -2449,8 +2449,8 @@ HTML = '''
             .app-body { height: calc(100svh - 42px); }
 
             /* Panels fill the screen — flex chain must stay intact so log absorbs space */
-            .content  { flex: 1; min-height: 0; overflow: hidden; }
-            .panels   { padding: 6px; gap: 6px; }
+            .content  { flex: 1; min-height: 0; overflow: hidden; padding-bottom: 0; }
+            .panels   { padding: 0; gap: 0; }
 
             /* Larger tap targets on collapse headers */
             .collapse-header { min-height: 48px; padding: 0 10px; }
@@ -2581,8 +2581,7 @@ HTML = '''
                 box-shadow: none !important;
             }
             .svc-strip-panel .status-strip { gap: 10px; padding: 4px 8px; }
-            /* Push content clear of status strip only */
-            .content { padding-bottom: 36px; }
+            /* svc-strip-panel no longer used; padding-bottom already 0 above */
 
             /* Radio rows: main spans full width, buttons drop to sub line */
             .rsys-2l > .rsys-main  { grid-column: 1 / 3; flex-wrap: nowrap; }
