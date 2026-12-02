@@ -2592,6 +2592,43 @@ HTML = '''
             .tr-mob-hide { display: none !important; }
         }
 
+        /* ---- SOURCE ROW RESTYLE — badges match pills ---- */
+        /* Hide emoji icon, convert proto-name to colored badge */
+        .rsys-proto-icon { display: none !important; }
+        .rsys-proto-name {
+            font-size: 9px !important; font-weight: 700 !important;
+            width: 36px !important; text-align: center !important;
+            border-radius: 3px !important; letter-spacing: 0.8px !important;
+            text-transform: uppercase !important; flex-shrink: 0 !important;
+            padding: 3px 0 !important; border: 1px solid transparent !important;
+            line-height: 1.2 !important;
+        }
+        #dmrSection      .rsys-proto-name { background:#1a2a1a; color:#3fb950; border-color:#2a4a2a; }
+        #asSidebarSection .rsys-proto-name { background:#2a1a1a; color:#ffa657; border-color:#4a2a1a; }
+        #trSection       .rsys-proto-name { background:#1a1a2a; color:#a5b4fc; border-color:#2a2a4a; }
+        #sdrSection      .rsys-proto-name { background:#0d1a2a; color:#7ec8ff; border-color:#1a3a6a; }
+        #ysfSection      .rsys-proto-name { background:#2a1a2a; color:#d2a8ff; border-color:#4a2a4a; }
+        /* Tighten the proto section since icon is gone */
+        .rsys-proto {
+            padding: 0 8px !important; min-width: unset !important;
+            gap: 0 !important; width: auto !important;
+        }
+        /* Soften the left-side color strip to be subtler */
+        .rsys-row::before { width: 3px !important; }
+        /* Audio dot: position after badge */
+        .rsys-audio-dot { margin-left: 4px !important; }
+        /* Col separator stays but softer */
+        .col-sep { opacity: 0.4 !important; }
+        /* Row background: very subtle so panel feels like a list not a grid */
+        .rsys-panel { background: var(--bg-panel) !important; }
+        .rsys-row:hover { background: rgba(255,255,255,0.03) !important; }
+        /* Muted source rows: dim the whole row when audio is off */
+        .rsys-row:not(.audio-on) { opacity: 0.55; }
+        .rsys-row:not(.audio-on):hover { opacity: 0.75; }
+        .rsys-row.rx-active,
+        .rsys-row.tr-active,
+        .rsys-row.as-rx { opacity: 1 !important; }
+
         /* ---- UNIFIED TOP BAR ---- */
         .uni-topbar {
             display: flex; align-items: center; gap: 10px;
