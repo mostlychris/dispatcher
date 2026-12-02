@@ -7582,11 +7582,13 @@ registerProcessor('pcm-ring-processor', PCMRingProcessor);
             if (!el) return;
             new MutationObserver(function() {
                 var tg = el.textContent.trim();
-                if (tg && tg !== '--' && tg !== _trTg) {
-                    _trTg = tg;
-                    var sys = (document.getElementById('trSystemBadge') || {}).textContent || '';
-                    addEntry('tr', (sys && sys !== '--' ? sys + ' · ' : '') + tg);
-                }
+                if (tg && tg !== '--') {
+                    if (tg !== _trTg) {
+                        _trTg = tg;
+                        var sys = (document.getElementById('trSystemBadge') || {}).textContent || '';
+                        addEntry('tr', (sys && sys !== '--' ? sys + ' · ' : '') + tg);
+                    }
+                } else { _trTg = ''; }
             }).observe(el, { childList: true, characterData: true, subtree: true });
         }
 
@@ -7597,11 +7599,13 @@ registerProcessor('pcm-ring-processor', PCMRingProcessor);
             if (!el) return;
             new MutationObserver(function() {
                 var freq = el.textContent.trim();
-                if (freq && freq !== '--' && freq !== _sdrFreq) {
-                    _sdrFreq = freq;
-                    var label = (document.getElementById('sdrLabelBadge') || {}).textContent || '';
-                    addEntry('sdr', freq + (label ? ' – ' + label : ''));
-                }
+                if (freq && freq !== '--') {
+                    if (freq !== _sdrFreq) {
+                        _sdrFreq = freq;
+                        var label = (document.getElementById('sdrLabelBadge') || {}).textContent || '';
+                        addEntry('sdr', freq + (label ? ' – ' + label : ''));
+                    }
+                } else { _sdrFreq = ''; }
             }).observe(el, { childList: true, characterData: true, subtree: true });
         }
 
@@ -7614,10 +7618,12 @@ registerProcessor('pcm-ring-processor', PCMRingProcessor);
                 var state = el.textContent.trim();
                 var node  = (document.getElementById('asDirectLinkNode') || {}).textContent || '';
                 var key = state + '|' + node;
-                if (key !== _asKey && (state || node)) {
-                    _asKey = key;
-                    addEntry('as', state + (node ? ' · ' + node : ''));
-                }
+                if (state || node) {
+                    if (key !== _asKey) {
+                        _asKey = key;
+                        addEntry('as', state + (node ? ' · ' + node : ''));
+                    }
+                } else { _asKey = ''; }
             }).observe(el, { childList: true, characterData: true, subtree: true, attributes: true });
         }
 
@@ -7628,10 +7634,12 @@ registerProcessor('pcm-ring-processor', PCMRingProcessor);
             if (!el) return;
             new MutationObserver(function() {
                 var ref = el.textContent.trim();
-                if (ref && ref !== _ysfRef) {
-                    _ysfRef = ref;
-                    addEntry('ysf', ref);
-                }
+                if (ref) {
+                    if (ref !== _ysfRef) {
+                        _ysfRef = ref;
+                        addEntry('ysf', ref);
+                    }
+                } else { _ysfRef = ''; }
             }).observe(el, { childList: true, characterData: true, subtree: true });
         }
 
