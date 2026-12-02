@@ -2445,10 +2445,11 @@ HTML = '''
 
         @media (max-width: 600px) {
             /* Layout: single column, sidebar hidden */
+            /* svh = small viewport height: excludes mobile browser chrome reliably */
+            .app-body { height: calc(100svh - 42px); }
 
-
-            /* Panels fill the screen */
-            .content  { overflow-y: auto; }
+            /* Panels fill the screen — flex chain must stay intact so log absorbs space */
+            .content  { flex: 1; min-height: 0; overflow: hidden; }
             .panels   { padding: 6px; gap: 6px; }
 
             /* Larger tap targets on collapse headers */
