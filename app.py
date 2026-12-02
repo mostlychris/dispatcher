@@ -7575,37 +7575,41 @@ registerProcessor('pcm-ring-processor', PCMRingProcessor);
             }).observe(el, { childList: true, characterData: true, subtree: true });
         }
 
-        /* Watch Trunk active TG */
+        /* Watch Trunk active TG — only log on actual active call, not scanning */
         var _trTg = '';
         function watchTrTg() {
             var el = document.getElementById('trTgBadge');
             if (!el) return;
             new MutationObserver(function() {
                 var tg = el.textContent.trim();
-                if (tg && tg !== '--') {
+                var row = document.getElementById('trSection');
+                var active = row && row.classList.contains('tr-active');
+                if (tg && tg !== '--' && active) {
                     if (tg !== _trTg) {
                         _trTg = tg;
                         var sys = (document.getElementById('trSystemBadge') || {}).textContent || '';
                         addEntry('tr', (sys && sys !== '--' ? sys + ' · ' : '') + tg);
                     }
-                } else { _trTg = ''; }
+                } else if (!active) { _trTg = ''; }
             }).observe(el, { childList: true, characterData: true, subtree: true });
         }
 
-        /* Watch SDR frequency */
+        /* Watch SDR frequency — only log when receiver is active, not scanning */
         var _sdrFreq = '';
         function watchSdrFreq() {
             var el = document.getElementById('sdrFreqBadge');
             if (!el) return;
             new MutationObserver(function() {
                 var freq = el.textContent.trim();
-                if (freq && freq !== '--') {
+                var row = document.getElementById('sdrSection');
+                var active = row && row.classList.contains('rx-active');
+                if (freq && freq !== '--' && active) {
                     if (freq !== _sdrFreq) {
                         _sdrFreq = freq;
                         var label = (document.getElementById('sdrLabelBadge') || {}).textContent || '';
                         addEntry('sdr', freq + (label ? ' – ' + label : ''));
                     }
-                } else { _sdrFreq = ''; }
+                } else if (!active) { _sdrFreq = ''; }
             }).observe(el, { childList: true, characterData: true, subtree: true });
         }
 
