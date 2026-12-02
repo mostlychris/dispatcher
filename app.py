@@ -2613,10 +2613,10 @@ HTML = '''
         .act-log-live::before { content: '●'; }
         .act-log-time { font-size: 11px; color: #444; font-family: monospace; }
         .act-log-entries { flex: 1; overflow: hidden; }
-        .log-entry { display: flex; align-items: center; gap: 10px; padding: 7px 14px; border-bottom: 1px solid rgba(255,255,255,0.025); min-height: 0; }
+        .log-entry { display: flex; align-items: center; gap: 8px; padding: 5px 14px; border-bottom: 1px solid rgba(255,255,255,0.025); min-height: 0; }
         .log-ts { font-size: 10px; color: #444; font-family: monospace; flex-shrink: 0; min-width: 56px; }
         .log-src { font-size: 9px; font-weight: 700; padding: 2px 0; min-width: 36px; text-align: center; border-radius: 3px; letter-spacing: 0.8px; text-transform: uppercase; flex-shrink: 0; border: 1px solid transparent; }
-        .log-text { flex: 1; font-size: 12px; color: #ccc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .log-text { flex: 1; font-size: 10px; color: #ccc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .log-extra { font-size: 10px; color: #555; flex-shrink: 0; }
         .log-empty { padding: 24px 14px; font-size: 11px; color: #333; text-align: center; letter-spacing: 0.5px; }
 
