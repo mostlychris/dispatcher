@@ -2592,42 +2592,38 @@ HTML = '''
             .tr-mob-hide { display: none !important; }
         }
 
-        /* ---- SOURCE ROW RESTYLE — badges match pills ---- */
-        /* Hide emoji icon, convert proto-name to colored badge */
-        .rsys-proto-icon { display: none !important; }
-        .rsys-proto-name {
-            font-size: 9px !important; font-weight: 700 !important;
-            width: 36px !important; text-align: center !important;
-            border-radius: 3px !important; letter-spacing: 0.8px !important;
-            text-transform: uppercase !important; flex-shrink: 0 !important;
-            padding: 3px 0 !important; border: 1px solid transparent !important;
-            line-height: 1.2 !important;
+        /* ---- SOURCE ROW NEW LAYOUT ---- */
+        .sr-row {
+            display: flex !important;
+            align-items: center !important;
+            min-height: 48px !important;
+            padding: 6px 8px 6px 14px !important;
+            gap: 10px !important; cursor: pointer;
         }
-        #dmrSection      .rsys-proto-name { background:#1a2a1a; color:#3fb950; border-color:#2a4a2a; }
-        #asSidebarSection .rsys-proto-name { background:#2a1a1a; color:#ffa657; border-color:#4a2a1a; }
-        #trSection       .rsys-proto-name { background:#1a1a2a; color:#a5b4fc; border-color:#2a2a4a; }
-        #sdrSection      .rsys-proto-name { background:#0d1a2a; color:#7ec8ff; border-color:#1a3a6a; }
-        #ysfSection      .rsys-proto-name { background:#2a1a2a; color:#d2a8ff; border-color:#4a2a4a; }
-        /* Tighten the proto section since icon is gone */
-        .rsys-proto {
-            padding: 0 8px !important; min-width: unset !important;
-            gap: 0 !important; width: auto !important;
+        .sr-row::before { display: none !important; }
+        .src-badge {
+            font-size: 9px; font-weight: 700;
+            padding: 3px 0; width: 36px; text-align: center;
+            border-radius: 3px; letter-spacing: 0.8px;
+            text-transform: uppercase; flex-shrink: 0;
+            border: 1px solid transparent; line-height: 1.4;
+            transition: opacity 0.2s;
         }
-        /* Soften the left-side color strip to be subtler */
-        .rsys-row::before { width: 3px !important; }
-        /* Audio dot: position after badge */
-        .rsys-audio-dot { margin-left: 4px !important; }
-        /* Col separator stays but softer */
-        .col-sep { opacity: 0.4 !important; }
-        /* Row background: very subtle so panel feels like a list not a grid */
-        .rsys-panel { background: var(--bg-panel) !important; }
-        .rsys-row:hover { background: rgba(255,255,255,0.03) !important; }
-        /* Muted source rows: dim the whole row when audio is off */
-        .rsys-row:not(.audio-on) { opacity: 0.55; }
-        .rsys-row:not(.audio-on):hover { opacity: 0.75; }
-        .rsys-row.rx-active,
-        .rsys-row.tr-active,
-        .rsys-row.as-rx { opacity: 1 !important; }
+        .b-dmr { background:#1a2a1a; color:#3fb950; border-color:#2a4a2a; }
+        .b-as  { background:#2a1a1a; color:#ffa657; border-color:#4a2a1a; }
+        .b-tr  { background:#1a1a2a; color:#a5b4fc; border-color:#2a2a4a; }
+        .b-sdr { background:#0d1a2a; color:#7ec8ff; border-color:#1a3a6a; }
+        .b-ysf { background:#2a1a2a; color:#d2a8ff; border-color:#4a2a4a; }
+        .sr-row:not(.audio-on) .src-badge { opacity: 0.4; }
+        .sr-info { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 2px; }
+        .sr-primary { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 12px; color: #ccc; flex-wrap: wrap; }
+        .sr-sub { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; min-height: 0; font-size: 10px; color: #666; }
+        .sr-sub:empty { display: none; }
+        .sr-txpills { flex-shrink: 0; }
+        .sr-row:hover { background: rgba(255,255,255,0.03); }
+        .sr-row:not(.audio-on) { opacity: 0.55; }
+        .sr-row:not(.audio-on):hover { opacity: 0.75; }
+        .sr-row.rx-active, .sr-row.tr-active, .sr-row.as-rx { opacity: 1 !important; }
 
         /* ---- UNIFIED TOP BAR ---- */
         .uni-topbar {
@@ -2898,28 +2894,24 @@ HTML = '''
                 <div class="rsys-panel">
 
                 <!-- DMR -->
-                <div class="rsys-row rsys-2l" id="dmrSection" onclick="toggleMonitor()">
-                    <div class="rsys-main">
-                        <div class="rsys-proto">
-                            <span class="rsys-proto-icon">🎙</span>
-                            <span class="rsys-proto-name">DMR</span>
-                            <span class="rsys-audio-dot" title="Audio"></span>
-                        </div>
-                        <div class="col-sep"></div>
-                        <div class="rsys-tuned">
+                <div class="rsys-row sr-row" id="dmrSection" onclick="toggleMonitor()">
+                    <span class="src-badge b-dmr">DMR</span>
+                    <span class="rsys-audio-dot" title="Audio"></span>
+                    <div class="sr-info">
+                        <div class="sr-primary">
                             <span class="rsys-act-dot"></span>
-                            <div class="rsys-info-pill" id="dmrInfoPill">
+                            <div id="dmrInfoPill" style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
                                 <span class="mode-badge badge-unknown" id="modeValue">--</span>
                                 <span id="tgValue"></span>
-                                <span id="tgValueName" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:140px;"></span>
+                                <span id="tgValueName" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:160px;"></span>
                             </div>
                         </div>
-                        <div class="rsys-pills">
-                            <div class="tx-pill"><span id="dmrActiveCall" style="font-size:12px;font-weight:bold;letter-spacing:1px;"></span></div>
+                        <div class="sr-sub">
+                            <span id="dmrActualBadge" style="display:none;font-size:9px;font-weight:bold;background:#2a1000;border:1px solid #884400;color:#faa;border-radius:3px;padding:1px 5px;letter-spacing:0.5px;white-space:nowrap;"></span>
                         </div>
                     </div>
-                    <div class="rsys-sub">
-                        <span id="dmrActualBadge" style="display:none;font-size:9px;font-weight:bold;background:#2a1000;border:1px solid #884400;color:#faa;border-radius:3px;padding:1px 5px;letter-spacing:0.5px;white-space:nowrap;"></span>
+                    <div class="sr-txpills">
+                        <div class="tx-pill"><span id="dmrActiveCall" style="font-size:12px;font-weight:bold;letter-spacing:1px;"></span></div>
                     </div>
                     <div class="rsys-btns" onclick="event.stopPropagation()">
                         <button onclick="openQuickTuneModal()" class="rsys-btn" title="Quick Tune">★</button>
@@ -2959,27 +2951,20 @@ HTML = '''
                 </div>
 
                 <!-- ALLSTAR -->
-                <div class="rsys-row rsys-2l" id="asSidebarSection" onclick="toggleAllstarAudio()">
-                    <div class="rsys-main">
-                        <div class="rsys-proto">
-                            <span class="rsys-proto-icon">⚡</span>
-                            <span class="rsys-proto-name">AllStar</span>
-                            <span class="rsys-audio-dot" title="Audio"></span>
-                        </div>
-                        <div class="col-sep"></div>
-                        <div class="rsys-tuned">
+                <div class="rsys-row sr-row" id="asSidebarSection" onclick="toggleAllstarAudio()">
+                    <span class="src-badge b-as">AS</span>
+                    <span class="rsys-audio-dot" title="Audio"></span>
+                    <div class="sr-info">
+                        <div class="sr-primary">
                             <span class="rsys-act-dot"></span>
                             <span class="conn-badge conn-offline" id="asStateBadge" style="display:none;"></span>
                             <span id="asDirectLinkBadge" class="rsys-info-pill" style="display:none;"><span id="asDirectLinkNode"></span></span>
-                        </div>
-                        <div class="rsys-pills">
                             <div class="tx-pill"><span id="asNodeBadge" style="font-size:12px;font-weight:bold;letter-spacing:0.3px;"></span></div>
                         </div>
-                    </div>
-                    <div class="rsys-sub"></div>
-                    <div class="rsys-sub2">
-                        <span class="rsys-sub-label">Nodes</span>
-                        <span id="asNodeListBar" class="rsys-meta">--</span>
+                        <div class="sr-sub">
+                            <span class="rsys-sub-label">Nodes</span>
+                            <span id="asNodeListBar" class="rsys-meta">--</span>
+                        </div>
                     </div>
                     <div class="rsys-btns" onclick="event.stopPropagation()">
                         <button onclick="openAsQuickTuneModal()" class="rsys-btn" title="Allstar Favorites">★</button>
@@ -3081,30 +3066,24 @@ HTML = '''
                 </div>
 
                 <!-- TRUNK RX -->
-                <div class="rsys-row rsys-2l" id="trSection" onclick="trToggleAudio()">
-                    <div class="rsys-main">
-                        <div class="rsys-proto">
-                            <span class="rsys-proto-icon">📻</span>
-                            <span class="rsys-proto-name">Trunk</span>
-                            <span class="rsys-audio-dot" title="Audio"></span>
-                        </div>
-                        <div class="col-sep"></div>
-                        <div class="rsys-tuned">
+                <div class="rsys-row sr-row" id="trSection" onclick="trToggleAudio()">
+                    <span class="src-badge b-tr">Trunk</span>
+                    <span class="rsys-audio-dot" title="Audio"></span>
+                    <div class="sr-info">
+                        <div class="sr-primary">
                             <span class="rsys-act-dot"></span>
                             <span id="trTgBadge" class="rsys-info-pill rsys-val-overflow">--</span>
                         </div>
-                        <div class="rsys-pills">
+                        <div class="sr-sub">
+                            <span id="trSystemBadge" class="rsys-meta">--</span>
+                            <span id="trErrBadge" style="display:none;" class="rsys-meta"></span>
+                            <span id="trAvoidTimer"    style="display:none;color:#cc6666;font-weight:bold;white-space:nowrap;" class="rsys-meta"></span>
+                            <span id="trLockedBadge"   style="display:none;font-size:9px;font-weight:bold;background:#001a2a;border:1px solid #004488;color:#4af;border-radius:3px;padding:1px 5px;letter-spacing:0.5px;"></span>
+                            <span id="trLockedTgBadge" style="display:none;font-size:9px;font-weight:bold;background:#001a2a;border:1px solid #004488;color:#4af;border-radius:3px;padding:1px 5px;letter-spacing:0.5px;"></span>
+                            <span id="trPausedBadge"   style="display:none;font-size:9px;font-weight:bold;background:#3a2a00;border:1px solid #886600;color:#ffcc44;border-radius:3px;padding:1px 5px;letter-spacing:0.5px;">PAUSED</span>
+                            <span id="trQueueCount"    style="display:none;font-size:9px;font-weight:bold;background:#1a1a2a;border:1px solid #446;color:#88aaff;border-radius:3px;padding:1px 5px;"></span>
+                            <span id="trSkippedBadge"  style="display:none;font-size:9px;font-weight:bold;background:#1a1a1a;border:1px solid #666;color:#aaa;border-radius:3px;padding:1px 5px;letter-spacing:0.5px;">SKIPPED</span>
                         </div>
-                    </div>
-                    <div class="rsys-sub">
-                        <span id="trSystemBadge" class="rsys-meta" style="margin-right:6px;">--</span>
-                        <span id="trErrBadge" style="display:none;" class="rsys-meta" style="color:#f88;"></span>
-                        <span id="trAvoidTimer"    style="display:none;color:#cc6666;font-weight:bold;white-space:nowrap;" class="rsys-meta"></span>
-                        <span id="trLockedBadge"   style="display:none;font-size:9px;font-weight:bold;background:#001a2a;border:1px solid #004488;color:#4af;border-radius:3px;padding:1px 5px;letter-spacing:0.5px;"></span>
-                        <span id="trLockedTgBadge" style="display:none;font-size:9px;font-weight:bold;background:#001a2a;border:1px solid #004488;color:#4af;border-radius:3px;padding:1px 5px;letter-spacing:0.5px;"></span>
-                        <span id="trPausedBadge"   style="display:none;font-size:9px;font-weight:bold;background:#3a2a00;border:1px solid #886600;color:#ffcc44;border-radius:3px;padding:1px 5px;letter-spacing:0.5px;">PAUSED</span>
-                        <span id="trQueueCount"    style="display:none;font-size:9px;font-weight:bold;background:#1a1a2a;border:1px solid #446;color:#88aaff;border-radius:3px;padding:1px 5px;"></span>
-                        <span id="trSkippedBadge"  style="display:none;font-size:9px;font-weight:bold;background:#1a1a1a;border:1px solid #666;color:#aaa;border-radius:3px;padding:1px 5px;letter-spacing:0.5px;">SKIPPED</span>
                     </div>
                     <div class="rsys-btns" onclick="event.stopPropagation()">
                         <button onclick="trSkip()"             class="rsys-btn rsys-btn-go"   title="Skip current call">⏭</button>
@@ -3122,26 +3101,21 @@ HTML = '''
                 <span id="trTimeBadge" style="display:none;"></span>
 
                 <!-- SDR -->
-                <div class="rsys-row rsys-2l" id="sdrSection" onclick="sdrToggleAudio()">
-                    <div class="rsys-main">
-                        <div class="rsys-proto">
-                            <span class="rsys-proto-icon">📡</span>
-                            <span class="rsys-proto-name">SDR</span>
-                            <span class="rsys-audio-dot" title="Audio"></span>
-                        </div>
-                        <div class="col-sep"></div>
-                        <div class="rsys-tuned">
+                <div class="rsys-row sr-row" id="sdrSection" onclick="sdrToggleAudio()">
+                    <span class="src-badge b-sdr">SDR</span>
+                    <span class="rsys-audio-dot" title="Audio"></span>
+                    <div class="sr-info">
+                        <div class="sr-primary">
                             <span class="rsys-act-dot"></span>
                             <span id="sdrOfflineBadge" style="font-size:9px;font-weight:bold;background:#2a0000;border:1px solid #660000;color:#f88;border-radius:3px;padding:1px 5px;letter-spacing:0.5px;flex-shrink:0;">OFFLINE</span>
                             <span id="sdrFreqBadge" class="rsys-info-pill">--</span>
                             <span id="sdrHoldBadge" style="display:none;font-size:9px;font-weight:bold;background:#003a00;border:1px solid #00aa00;color:#4f4;border-radius:3px;padding:1px 5px;letter-spacing:0.5px;flex-shrink:0;">HOLD</span>
                         </div>
-                        <div class="rsys-pills"></div>
-                    </div>
-                    <div class="rsys-sub">
-                        <span id="sdrSignalBars" class="rsys-sigbars"><span class="sbar"></span><span class="sbar"></span><span class="sbar"></span><span class="sbar"></span><span class="sbar"></span><span class="sbar"></span><span class="sbar"></span><span class="sbar"></span></span>
-                        <span id="sdrLabelBadge" class="rsys-meta rsys-val-overflow"></span>
-                        <span id="sdrLagBadge" style="font-size:9px;color:#555;margin-left:auto;font-family:monospace;flex-shrink:0" title="Audio buffer lag / last freq_change delay">lag: —</span>
+                        <div class="sr-sub">
+                            <span id="sdrSignalBars" class="rsys-sigbars"><span class="sbar"></span><span class="sbar"></span><span class="sbar"></span><span class="sbar"></span><span class="sbar"></span><span class="sbar"></span><span class="sbar"></span><span class="sbar"></span></span>
+                            <span id="sdrLabelBadge" class="rsys-meta rsys-val-overflow"></span>
+                            <span id="sdrLagBadge" style="font-size:9px;color:#555;margin-left:auto;font-family:monospace;flex-shrink:0" title="Audio buffer lag / last freq_change delay">lag: —</span>
+                        </div>
                     </div>
                     <div class="rsys-btns" onclick="event.stopPropagation()">
                         <button onclick="sdrSkip()"          class="rsys-btn rsys-btn-go" title="Next frequency">⏭</button>
@@ -3231,26 +3205,20 @@ HTML = '''
                 </div>
 
                 <!-- YSF -->
-                <div class="rsys-row rsys-2l" id="ysfSection" onclick="ysfToggleAudio()">
-                    <div class="rsys-main">
-                        <div class="rsys-proto">
-                            <span class="rsys-proto-icon">🎙</span>
-                            <span class="rsys-proto-name">YSF</span>
-                            <span class="rsys-audio-dot" title="Audio"></span>
-                        </div>
-                        <div class="col-sep"></div>
-                        <div class="rsys-tuned">
+                <div class="rsys-row sr-row" id="ysfSection" onclick="ysfToggleAudio()">
+                    <span class="src-badge b-ysf">YSF</span>
+                    <span class="rsys-audio-dot" title="Audio"></span>
+                    <div class="sr-info">
+                        <div class="sr-primary">
                             <span class="rsys-act-dot"></span>
                             <span id="ysfOfflineBadge" style="font-size:9px;font-weight:bold;background:#2a0000;border:1px solid #660000;color:#f88;border-radius:3px;padding:1px 5px;letter-spacing:0.5px;flex-shrink:0;">OFFLINE</span>
                             <span id="ysfGwStateBadge" style="display:none;font-size:9px;font-weight:bold;background:#2a2000;border:1px solid #665500;color:#fc8;border-radius:3px;padding:1px 5px;letter-spacing:0.5px;flex-shrink:0;">GW STANDBY</span>
                             <span id="ysfReflectorBadge" class="rsys-info-pill" style="display:none;"></span>
                             <span id="ysfSourceBadge" class="rsys-info-pill" style="display:none;"></span>
                         </div>
-                        <div class="rsys-pills">
+                        <div class="sr-sub">
+                            <span id="ysfRxCount" class="rsys-meta"></span>
                         </div>
-                    </div>
-                    <div class="rsys-sub">
-                        <span id="ysfRxCount" class="rsys-meta"></span>
                     </div>
                     <div class="rsys-btns" onclick="event.stopPropagation()">
                         <button onclick="openYsfModal()" class="rsys-btn" title="Browse Reflectors">⤦</button>
