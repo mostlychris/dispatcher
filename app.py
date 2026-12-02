@@ -3303,45 +3303,75 @@ HTML = '''
                                         style="background:#222;border:1px solid #444;color:#aaa;border-radius:4px;
                                                padding:2px 7px;font-size:11px;cursor:pointer;white-space:nowrap;"
                                         title="Import RadioReference talkgroup CSV">&#128196; TG Import</button>
+                                <button onclick="openTrConsoleModal()"
+                                        style="background:#222;border:1px solid #444;color:#a5b4fc;border-radius:4px;
+                                               padding:2px 7px;font-size:11px;cursor:pointer;white-space:nowrap;"
+                                        title="Manage all talkgroups — block, avoid, enable">&#9783; Channels</button>
                                 <label style="font-size:11px;color:#888;display:flex;align-items:center;gap:4px;cursor:pointer;margin-left:auto;">
                                     <input type="checkbox" id="trAutoplayChk" onchange="saveTrPrefs()"> Auto-play
                                 </label>
                             </div>
                         </div>
-                        <!-- Audio player + controls -->
+                        <!-- Active channel strip -->
+                        <div id="trModalCurrent" style="display:flex;align-items:center;gap:10px;
+                             padding:8px 10px;background:#111;border-radius:6px;margin-bottom:10px;flex-shrink:0;">
+                            <div style="flex:1;min-width:0;">
+                                <div style="font-size:9px;color:#556;letter-spacing:1px;text-transform:uppercase;margin-bottom:3px;">Active Channel</div>
+                                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                                    <span id="trModalTg" style="font-size:13px;font-weight:bold;color:#a5b4fc;font-family:monospace;">--</span>
+                                    <span id="trModalSys" style="font-size:11px;color:#888;"></span>
+                                    <span id="trModalPausedBadge" style="display:none;font-size:9px;font-weight:bold;
+                                          background:#002800;border:1px solid #005500;color:#4f4;
+                                          border-radius:3px;padding:1px 5px;letter-spacing:0.5px;">PAUSED</span>
+                                    <span id="trModalLockedBadge" style="display:none;font-size:9px;font-weight:bold;
+                                          background:#001a2a;border:1px solid #004488;color:#7cf;
+                                          border-radius:3px;padding:1px 5px;letter-spacing:0.5px;">SYS LOCK</span>
+                                    <span id="trModalLockedTgBadge" style="display:none;font-size:9px;font-weight:bold;
+                                          background:#001a2a;border:1px solid #004488;color:#7cf;
+                                          border-radius:3px;padding:1px 5px;letter-spacing:0.5px;">TG LOCK</span>
+                                </div>
+                            </div>
+                            <div style="display:flex;gap:5px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end;">
+                                <button onclick="trSkip()" title="Skip current call"
+                                        style="background:#222;border:1px solid #444;color:#aaa;border-radius:4px;
+                                               padding:3px 8px;font-size:11px;cursor:pointer;white-space:nowrap;">
+                                    ⏭ Skip
+                                </button>
+                                <button onclick="trPauseToggle()" id="trPauseBtnModal"
+                                        style="background:#222;border:1px solid #444;color:#aaa;border-radius:4px;
+                                               padding:3px 8px;font-size:11px;cursor:pointer;white-space:nowrap;">
+                                    ⏸ Pause
+                                </button>
+                                <button onclick="trAvoid()" id="trAvoidBtnModal" title="Avoid this talkgroup (cycles: indefinite→30m→60m→off)"
+                                        style="background:#2a1010;border:1px solid #662222;color:#ff8888;border-radius:4px;
+                                               padding:3px 8px;font-size:11px;cursor:pointer;white-space:nowrap;">
+                                    &#128683; <span id="trAvoidBtnModalLabel">Avoid</span>
+                                </button>
+                                <span id="trAvoidTimerModal" style="display:none;font-size:11px;color:#ff8888;font-weight:bold;white-space:nowrap;align-self:center;"></span>
+                                <button onclick="trReplay()" id="trReplayBtn"
+                                        style="background:#222;border:1px solid #444;color:#aaa;border-radius:4px;
+                                               padding:3px 8px;font-size:11px;cursor:pointer;white-space:nowrap;"
+                                        title="Replay last call">↩ Replay</button>
+                                <button onclick="trLockSysToggle()" id="trLockSysBtn"
+                                        style="background:#1a1a1a;border:1px solid #1a2a3a;color:#4a7a9a;border-radius:4px;
+                                               padding:3px 8px;font-size:11px;cursor:pointer;white-space:nowrap;"
+                                        title="Lock to current system">📡 Sys</button>
+                                <button onclick="trLockTgToggle()" id="trLockTgBtn"
+                                        style="background:#1a1a1a;border:1px solid #1a2a3a;color:#4a7a9a;border-radius:4px;
+                                               padding:3px 8px;font-size:11px;cursor:pointer;white-space:nowrap;"
+                                        title="Lock to current talkgroup"># TG</button>
+                            </div>
+                        </div>
+                        <!-- Audio player + audio controls -->
                         <div style="margin-bottom:10px;flex-shrink:0;" id="trPlayerWrap">
                             <audio id="trAudio" controls
                                    style="width:100%;height:36px;accent-color:#4fc3f7;background:#111;border-radius:4px;">
                             </audio>
-                            <div style="display:flex;align-items:center;gap:6px;margin-top:6px;flex-wrap:wrap;">
-                                <div id="trNowPlaying" style="font-size:10px;color:#888;flex:1;min-width:100px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                            <div style="display:flex;align-items:center;gap:8px;margin-top:6px;">
+                                <div id="trNowPlaying" style="font-size:10px;color:#888;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
                                     No call selected
                                 </div>
-                                <button onclick="trSkip()" title="Skip current call"
-                                        style="background:#222;border:1px solid #444;color:#aaa;border-radius:4px;padding:2px 8px;font-size:11px;cursor:pointer;white-space:nowrap;">
-                                    ⏭ Skip
-                                </button>
-                                <button onclick="trAvoid()" id="trAvoidBtnModal" title="Avoid this talkgroup (cycles: indefinite→30m→60m→off)"
-                                        style="background:#2a1010;border:1px solid #662222;color:#ff8888;border-radius:4px;padding:2px 8px;font-size:11px;cursor:pointer;white-space:nowrap;">
-                                    &#128683; <span id="trAvoidBtnModalLabel">Avoid</span>
-                                </button>
-                                <span id="trAvoidTimerModal" style="display:none;font-size:11px;color:#ff8888;font-weight:bold;white-space:nowrap;"></span>
-                                <button onclick="trPauseToggle()" id="trPauseBtnModal"
-                                        style="background:#222;border:1px solid #444;color:#aaa;border-radius:4px;padding:2px 8px;font-size:11px;cursor:pointer;white-space:nowrap;">
-                                    ⏸ Pause
-                                </button>
-                                <button onclick="trReplay()" id="trReplayBtn"
-                                        style="background:#222;border:1px solid #444;color:#aaa;border-radius:4px;padding:2px 8px;font-size:11px;cursor:pointer;white-space:nowrap;"
-                                        title="Replay last call">↩ Replay</button>
-                                <button onclick="trLockSysToggle()" id="trLockSysBtn"
-                                        style="background:#1a1a1a;border:1px solid #1a2a3a;color:#4a7a9a;border-radius:4px;padding:2px 8px;font-size:11px;cursor:pointer;white-space:nowrap;"
-                                        title="Lock to current system">📡 Sys</button>
-                                <button onclick="trLockTgToggle()" id="trLockTgBtn"
-                                        style="background:#1a1a1a;border:1px solid #1a2a3a;color:#4a7a9a;border-radius:4px;padding:2px 8px;font-size:11px;cursor:pointer;white-space:nowrap;"
-                                        title="Lock to current talkgroup"># TG</button>
-                            </div>
-                            <div style="display:flex;align-items:center;gap:8px;margin-top:5px;">
-                                <span id="trQueueBadge" style="font-size:10px;color:#666;"></span>
+                                <span id="trQueueBadge" style="font-size:10px;color:#666;flex-shrink:0;"></span>
                                 <button onclick="trToggleNorm()" id="trNormBtn"
                                         title="Level normalize OFF — click to enable"
                                         style="background:#222;border:1px solid #444;color:#aaa;border-radius:4px;padding:2px 8px;font-size:11px;cursor:pointer;white-space:nowrap;flex-shrink:0;">
@@ -3352,13 +3382,21 @@ HTML = '''
                                         style="background:#222;border:1px solid #444;color:#aaa;border-radius:4px;padding:2px 8px;font-size:11px;cursor:pointer;white-space:nowrap;flex-shrink:0;">
                                     &#9636; Filter
                                 </button>
-                                <span style="flex:1;"></span>
                                 <span style="font-size:10px;color:#666;">&#128264;</span>
                                 <input type="range" id="trVolSlider" min="0" max="100" value="100"
                                        style="width:80px;accent-color:#4fc3f7;cursor:pointer;"
                                        oninput="setTrVolume(this.value)">
                                 <span id="trVolDisplay" style="font-size:10px;color:#888;width:28px;text-align:right;">100%</span>
                             </div>
+                        </div>
+                        <!-- Blocked / Avoided channels -->
+                        <div id="trModalAvoidedWrap" style="flex-shrink:0;margin-bottom:6px;">
+                            <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+                                <span style="font-size:9px;color:#556;letter-spacing:1px;text-transform:uppercase;">Blocked / Avoided</span>
+                                <span id="trModalAvoidedCount" style="font-size:9px;color:#555;font-family:monospace;"></span>
+                                <button onclick="renderTrAvoided()" style="background:none;border:none;color:#445;font-size:10px;cursor:pointer;padding:0;margin-left:auto;" title="Refresh">↻</button>
+                            </div>
+                            <div id="trModalAvoidedList" style="display:flex;flex-wrap:wrap;gap:4px;max-height:90px;overflow-y:auto;"></div>
                         </div>
                         <!-- Call log -->
                         <div style="overflow-y:auto;flex:1;min-height:0;" id="trCallLog">
@@ -7030,6 +7068,79 @@ registerProcessor('pcm-ring-processor', PCMRingProcessor);
             if (_trAutoplay && _trAudioEnabled) _trEnqueue(call);
         }
 
+        // ---- Trunk modal strip sync ----
+        var _trModalInterval = null;
+
+        function _syncTrModalControls() {
+            var tg  = (document.getElementById('trTgBadge')||{}).textContent||'--';
+            var sys = (document.getElementById('trSystemBadge')||{}).textContent||'';
+            var paused   = document.getElementById('trPausedBadge');
+            var locked   = document.getElementById('trLockedBadge');
+            var lockedTg = document.getElementById('trLockedTgBadge');
+
+            var mTg  = document.getElementById('trModalTg');
+            var mSys = document.getElementById('trModalSys');
+            var mPausedBadge   = document.getElementById('trModalPausedBadge');
+            var mLockedBadge   = document.getElementById('trModalLockedBadge');
+            var mLockedTgBadge = document.getElementById('trModalLockedTgBadge');
+
+            if (mTg)  mTg.textContent  = tg;
+            if (mSys) mSys.textContent = sys;
+            if (mPausedBadge && paused)     mPausedBadge.style.display   = paused.style.display   === 'none' ? 'none' : '';
+            if (mLockedBadge && locked)     mLockedBadge.style.display   = locked.style.display   === 'none' ? 'none' : '';
+            if (mLockedTgBadge && lockedTg) mLockedTgBadge.style.display = lockedTg.style.display === 'none' ? 'none' : '';
+        }
+
+        function renderTrAvoided() {
+            var el    = document.getElementById('trModalAvoidedList');
+            var cntEl = document.getElementById('trModalAvoidedCount');
+            if (!el) return;
+            var now   = Date.now();
+            var items = Object.entries(_trDisabled).filter(function(e) { return !!e[1]; });
+            var active = items.filter(function(e) {
+                var v = e[1];
+                if (v === true) return true;
+                if (v === 'avoided') return true;
+                if (typeof v === 'number') return v > now;
+                return false;
+            });
+            if (cntEl) cntEl.textContent = active.length ? '(' + active.length + ')' : '';
+            if (!active.length) {
+                el.innerHTML = '<span style="font-size:10px;color:#333;padding:4px 2px;">None</span>';
+                return;
+            }
+            var html = '';
+            active.forEach(function(e) {
+                var key = e[0], v = e[1];
+                var parts = key.split(':');
+                var sys = parts[0], tgId = parts.slice(1).join(':');
+                var label = tgId;
+                // Try to get a name from loaded console TG data
+                if (_trConsoleTgs && _trConsoleTgs[sys]) {
+                    var found = (_trConsoleTgs[sys] || []).find(function(t) { return String(t.id) === tgId; });
+                    if (found) label = (found.label || found.description || found.tag || tgId);
+                }
+                var stateLabel = '';
+                if (v === true) stateLabel = 'blocked';
+                else if (v === 'avoided') stateLabel = '∞';
+                else if (typeof v === 'number') stateLabel = _fmtAvoidRemaining(v) || 'exp';
+                var cls = (v === 'avoided') ? 'avoided' : (typeof v === 'number') ? 'avoided-timed' : 'disabled';
+                html += '<button class="tr-tg-btn ' + cls + '" onclick="trUnblockKey(' + JSON.stringify(key) + ')" ' +
+                        'title="' + escHtml(key) + ' — click to unblock" style="font-size:10px;">' +
+                        '<span class="tr-tg-btn-name">' + escHtml(label) + '</span>' +
+                        '<span class="tr-tg-btn-num">' + (stateLabel ? '🚫 ' + stateLabel : '') + '</span>' +
+                        '</button>';
+            });
+            el.innerHTML = html;
+        }
+
+        function trUnblockKey(key) {
+            delete _trDisabled[key];
+            delete _trAvoidLevelMap[key];
+            _saveTrDisabled();
+            renderTrAvoided();
+        }
+
         // ---- Modals ----
         function openTrModal() {
             document.getElementById('trModal').style.display = 'flex';
@@ -7038,8 +7149,14 @@ registerProcessor('pcm-ring-processor', PCMRingProcessor);
             _updateTrPauseUI();
             _updateTrNormBtn();
             _trSystemFilterChanged();  // populate TG dropdown on open
+            _syncTrModalControls();
+            renderTrAvoided();
+            _trModalInterval = setInterval(function() { _syncTrModalControls(); renderTrAvoided(); }, 1000);
         }
-        function closeTrModal() { document.getElementById('trModal').style.display = 'none'; }
+        function closeTrModal() {
+            document.getElementById('trModal').style.display = 'none';
+            if (_trModalInterval) { clearInterval(_trModalInterval); _trModalInterval = null; }
+        }
         function closeTrModalIfBackdrop(e) { if (e.target===document.getElementById('trModal')) closeTrModal(); }
 
         // TG Console modal
