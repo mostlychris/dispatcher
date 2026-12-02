@@ -2605,14 +2605,14 @@ HTML = '''
         .b-ysf { background:#2a1a2a; color:#d2a8ff; border-color:#4a2a4a; }
 
         /* ---- ACTIVITY LOG ---- */
-        .act-log-wrap { flex: 1; display: flex; flex-direction: column; overflow: hidden; background: var(--bg-panel); }
+        .act-log-wrap { flex: none; height: calc(100vh - 170px); display: flex; flex-direction: column; overflow: hidden; background: var(--bg-panel); }
         .act-log-header { display: flex; align-items: center; justify-content: space-between; padding: 9px 14px; border-bottom: 1px solid rgba(255,255,255,0.05); flex-shrink: 0; }
         .act-log-title { font-size: 11px; font-weight: 600; color: #555; letter-spacing: 1.2px; text-transform: uppercase; }
         .act-log-meta { display: flex; align-items: center; gap: 10px; }
         .act-log-live { font-size: 10px; color: #3cb860; display: flex; align-items: center; gap: 4px; }
         .act-log-live::before { content: '●'; }
         .act-log-time { font-size: 11px; color: #444; font-family: monospace; }
-        .act-log-entries { flex: 1; overflow-y: auto; }
+        .act-log-entries { flex: 1; overflow: hidden; }
         .log-entry { display: flex; align-items: center; gap: 10px; padding: 7px 14px; border-bottom: 1px solid rgba(255,255,255,0.025); min-height: 0; }
         .log-ts { font-size: 10px; color: #444; font-family: monospace; flex-shrink: 0; min-width: 56px; }
         .log-src { font-size: 9px; font-weight: 700; padding: 2px 0; min-width: 36px; text-align: center; border-radius: 3px; letter-spacing: 0.8px; text-transform: uppercase; flex-shrink: 0; border: 1px solid transparent; }
@@ -2621,7 +2621,7 @@ HTML = '''
         .log-empty { padding: 24px 14px; font-size: 11px; color: #333; text-align: center; letter-spacing: 0.5px; }
 
         /* ---- SOURCE STATUS FOOTER ---- */
-        .src-footer { display: flex; align-items: center; height: 46px; background: var(--bg-panel); border-top: 1px solid rgba(255,255,255,0.06); flex-shrink: 0; overflow: hidden; }
+        .src-footer { display: flex; align-items: center; height: 46px; background: var(--bg-panel); border-top: 1px solid rgba(255,255,255,0.06); flex-shrink: 0; overflow: hidden; margin-top: auto; }
         .sf-item { display: flex; align-items: center; gap: 5px; padding: 0 12px; min-width: 0; }
         .sf-sep { width: 1px; height: 22px; background: rgba(255,255,255,0.07); flex-shrink: 0; }
         .sf-dot { width: 7px; height: 7px; border-radius: 50%; background: #2a2a2a; flex-shrink: 0; transition: background 0.3s, box-shadow 0.3s; }
