@@ -2732,8 +2732,10 @@ HTML = '''
             background: var(--bg-header-bar);
         }
         .uni-vol-src {
-            font-size: 9px; font-weight: 700; letter-spacing: 0.8px;
-            color: #555; text-transform: uppercase; min-width: 32px; flex-shrink: 0;
+            font-size: 9px; font-weight: 700; letter-spacing: 0.5px;
+            text-transform: uppercase; flex-shrink: 0;
+            padding: 2px 6px; border-radius: 3px; border: 1px solid;
+            text-align: center; transition: background 0.2s, color 0.2s, border-color 0.2s;
         }
         .uni-vol-slider { flex: 1; height: 3px; accent-color: #388bfd; cursor: pointer; }
         .uni-vol-pct {
@@ -3547,7 +3549,7 @@ HTML = '''
 
         <!-- BOTTOM VOL BAR -->
         <div id="uniVolBar" class="uni-vol-bar">
-            <span id="uni-vol-src" class="uni-vol-src">DMR</span>
+            <span id="uni-vol-src" class="uni-vol-src b-dmr">DMR</span>
             <input type="range" id="uni-vol-slider" class="uni-vol-slider" min="0" max="100" value="100"
                    oninput="volBarChange(this.value)">
             <span id="uni-vol-pct" class="uni-vol-pct">100%</span>
@@ -3727,6 +3729,7 @@ HTML = '''
                     const cs = data.callsign || data.dmr_id || 'UNKNOWN';
                     document.getElementById('dmrSection').classList.add('active');
                     document.getElementById('dmrSection').classList.add('rx-active');
+                    if (typeof setVolBarSrc === 'function') setVolBarSrc('dmr');
                     ['btnMonitor', 'mobBtnDmrMonitor'].forEach(function(id) {
                         const b = document.getElementById(id);
                         if (b && b.classList.contains('active')) b.classList.add('streaming');
@@ -4519,10 +4522,12 @@ registerProcessor('pcm-ring-processor', PCMRingProcessor);
             if (offBadge) offBadge.style.display = connected ? 'none' : '';
             _sdrCurrentFreq  = connected ? (d.freq  || null) : null;
             _sdrCurrentLabel = connected ? (d.label || null) : null;
+            const _sdrWasActive = _sdrActive;
             _sdrActive       = connected ? !!d.active : false;
             _sdrHoldFreq     = connected ? (d.holdFreq || null) : null;
             _sdrSetSignalBars(null);
             document.getElementById('sdrSection').classList.toggle('rx-active', _sdrActive);
+            if (_sdrActive && !_sdrWasActive && typeof setVolBarSrc === 'function') setVolBarSrc('sdr');
             _updateSdrDisplay();
             const holdBadge = document.getElementById('sdrHoldBadge');
             if (holdBadge) holdBadge.style.display = d.holdFreq ? '' : 'none';
@@ -4590,6 +4595,7 @@ registerProcessor('pcm-ring-processor', PCMRingProcessor);
                         _sdrActivateTimer = null;
                         _sdrActive = true;
                         document.getElementById('sdrSection').classList.add('rx-active');
+                        if (typeof setVolBarSrc === 'function') setVolBarSrc('sdr');
                         _sdrSetSignalBars(db);
                         _updateSdrDisplay();
                         _updateSdrAudioBtn();
@@ -4789,7 +4795,9 @@ registerProcessor('pcm-ring-processor', PCMRingProcessor);
             const rxCount   = document.getElementById('ysfRxCount');
             const section   = document.getElementById('ysfSection');
             if (badge)    badge.style.display    = offline ? '' : 'none';
+            const _ysfWasActive = section && section.classList.contains('rx-active');
             if (section)  section.classList.toggle('rx-active', !!(d && d.active));
+            if (!_ysfWasActive && !!(d && d.active) && typeof setVolBarSrc === 'function') setVolBarSrc('ysf');
             if (refBadge) {
                 refBadge.textContent    = (d && (d.reflector || d.label)) || '';
                 refBadge.style.display  = (!offline && refBadge.textContent) ? '' : 'none';
@@ -6085,6 +6093,7 @@ registerProcessor('pcm-ring-processor', PCMRingProcessor);
                     asSec.classList.toggle('as-connected', d.state === 'connected');
                     asSec.classList.toggle('as-rx',      nowActive);
                     asSec.classList.toggle('rx-active',  nowActive);
+                    if (nowActive && !wasActive && typeof setVolBarSrc === 'function') setVolBarSrc('as');
                 }
                 ['btnAsAudio', 'btnAsAudioSidebar', 'mobBtnAsMonitor'].forEach(id => {
                     const el = document.getElementById(id);
@@ -7044,6 +7053,7 @@ registerProcessor('pcm-ring-processor', PCMRingProcessor);
 
             // Status bar — show what's actually playing
             document.getElementById('trSection').classList.add('tr-active');
+            if (typeof setVolBarSrc === 'function') setVolBarSrc('tr');
             document.getElementById('trSystemBadge').textContent = sys.toUpperCase() || '--';
             const callTime = call.start_time
                 ? new Date(call.start_time * 1000).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit', second:'2-digit'})
@@ -7648,7 +7658,10 @@ registerProcessor('pcm-ring-processor', PCMRingProcessor);
             var srcEl = document.getElementById('uni-vol-src');
             var slEl  = document.getElementById('uni-vol-slider');
             var pctEl = document.getElementById('uni-vol-pct');
-            if (srcEl) srcEl.textContent = src === 'as' ? 'AS' : src.toUpperCase();
+            if (srcEl) {
+                srcEl.textContent = src === 'as' ? 'AS' : src.toUpperCase();
+                srcEl.className = 'uni-vol-src b-' + src;
+            }
             var m = _volBarMap[src];
             var origSlider = document.getElementById(m.slider);
             var origPct    = document.getElementById(m.pct);
