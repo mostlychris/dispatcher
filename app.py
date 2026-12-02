@@ -2134,11 +2134,11 @@ HTML = '''
         /* ---- PANELS AREA ---- */
         .panels {
             flex: 1;
-            overflow-y: auto;
-            padding: 10px;
+            overflow: hidden;
+            padding: 0;
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 0;
         }
 
         /* ---- DISPATCH LOG ---- */
@@ -2592,33 +2592,48 @@ HTML = '''
             .tr-mob-hide { display: none !important; }
         }
 
-        /* ---- SOURCE ITEM LAYOUT ---- */
+        /* ---- SOURCE ITEM (hidden — state container only) ---- */
         #activeNowWrap { display: none !important; }
-        .src-item {
-            display: flex !important;
-            align-items: center !important;
-            min-height: 48px !important;
-            padding: 0 12px 0 14px !important;
-            gap: 10px !important; cursor: pointer;
-        }
-        .src-badge {
-            font-size: 9px; font-weight: 700;
-            padding: 3px 0; width: 36px; text-align: center;
-            border-radius: 3px; letter-spacing: 0.8px;
-            text-transform: uppercase; flex-shrink: 0;
-            border: 1px solid transparent; line-height: 1.4;
-            transition: opacity 0.2s;
-        }
+        .rsys-panel { border: none !important; background: transparent !important; padding: 0 !important; margin: 0 !important; }
+        .src-item { height: 0 !important; min-height: 0 !important; padding: 0 !important; overflow: hidden !important; border: none !important; display: block !important; }
+        .src-info { display: none !important; }
+        /* badge colors reused for activity log entries */
         .b-dmr { background:#1a2a1a; color:#3fb950; border-color:#2a4a2a; }
         .b-as  { background:#2a1a1a; color:#ffa657; border-color:#4a2a1a; }
         .b-tr  { background:#1a1a2a; color:#a5b4fc; border-color:#2a2a4a; }
         .b-sdr { background:#0d1a2a; color:#7ec8ff; border-color:#1a3a6a; }
         .b-ysf { background:#2a1a2a; color:#d2a8ff; border-color:#4a2a4a; }
-        .src-item:not(.audio-on) .src-badge { opacity: 0.4; }
-        .src-info { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; font-size: 12px; color: #ccc; flex-wrap: wrap; }
-        .src-item:not(.audio-on) { opacity: 0.55; }
-        .src-item:not(.audio-on):hover { opacity: 0.75; }
-        .src-item.rx-active, .src-item.tr-active, .src-item.as-rx { opacity: 1 !important; }
+
+        /* ---- ACTIVITY LOG ---- */
+        .act-log-wrap { flex: 1; display: flex; flex-direction: column; overflow: hidden; background: var(--bg-panel); }
+        .act-log-header { display: flex; align-items: center; justify-content: space-between; padding: 9px 14px; border-bottom: 1px solid rgba(255,255,255,0.05); flex-shrink: 0; }
+        .act-log-title { font-size: 11px; font-weight: 600; color: #555; letter-spacing: 1.2px; text-transform: uppercase; }
+        .act-log-meta { display: flex; align-items: center; gap: 10px; }
+        .act-log-live { font-size: 10px; color: #3cb860; display: flex; align-items: center; gap: 4px; }
+        .act-log-live::before { content: '●'; }
+        .act-log-time { font-size: 11px; color: #444; font-family: monospace; }
+        .act-log-entries { flex: 1; overflow-y: auto; }
+        .log-entry { display: flex; align-items: center; gap: 10px; padding: 7px 14px; border-bottom: 1px solid rgba(255,255,255,0.025); min-height: 0; }
+        .log-ts { font-size: 10px; color: #444; font-family: monospace; flex-shrink: 0; min-width: 56px; }
+        .log-src { font-size: 9px; font-weight: 700; padding: 2px 0; min-width: 36px; text-align: center; border-radius: 3px; letter-spacing: 0.8px; text-transform: uppercase; flex-shrink: 0; border: 1px solid transparent; }
+        .log-text { flex: 1; font-size: 12px; color: #ccc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .log-extra { font-size: 10px; color: #555; flex-shrink: 0; }
+        .log-empty { padding: 24px 14px; font-size: 11px; color: #333; text-align: center; letter-spacing: 0.5px; }
+
+        /* ---- SOURCE STATUS FOOTER ---- */
+        .src-footer { display: flex; align-items: center; height: 46px; background: var(--bg-panel); border-top: 1px solid rgba(255,255,255,0.06); flex-shrink: 0; overflow: hidden; }
+        .sf-item { display: flex; align-items: center; gap: 5px; padding: 0 12px; min-width: 0; }
+        .sf-sep { width: 1px; height: 22px; background: rgba(255,255,255,0.07); flex-shrink: 0; }
+        .sf-dot { width: 7px; height: 7px; border-radius: 50%; background: #2a2a2a; flex-shrink: 0; transition: background 0.3s, box-shadow 0.3s; }
+        .sf-item.sf-active .sf-dot { background: #3cb860; box-shadow: 0 0 6px rgba(60,200,80,0.5); }
+        .sf-item.sf-idle   .sf-dot { background: #445; }
+        .sf-item.sf-scan   .sf-dot { background: #a5b4fc; }
+        .sf-item.sf-err    .sf-dot { background: #f88; }
+        .sf-label { font-size: 10px; font-weight: 700; color: #555; letter-spacing: 0.5px; text-transform: uppercase; }
+        .sf-state { font-size: 10px; color: #444; }
+        .sf-item.sf-active .sf-label, .sf-item.sf-active .sf-state { color: #3cb860; }
+        .sf-item.sf-scan   .sf-state { color: #a5b4fc; }
+        .sf-item.sf-err    .sf-label, .sf-item.sf-err    .sf-state { color: #f88; }
 
         /* ---- UNIFIED TOP BAR ---- */
         .uni-topbar {
@@ -2878,6 +2893,33 @@ HTML = '''
             <!-- PANELS -->
             <div class="panels">
 
+
+                <!-- ACTIVITY LOG -->
+                <div class="act-log-wrap">
+                    <div class="act-log-header">
+                        <span class="act-log-title">Activity Log</span>
+                        <div class="act-log-meta">
+                            <span class="act-log-live">Live</span>
+                            <span id="actLogTime" class="act-log-time">--:--:--</span>
+                        </div>
+                    </div>
+                    <div id="actLogEntries" class="act-log-entries">
+                        <div class="log-empty">Waiting for activity…</div>
+                    </div>
+                </div>
+
+                <!-- SOURCE STATUS FOOTER -->
+                <div class="src-footer">
+                    <div class="sf-item" id="sf-dmr"><span class="sf-dot"></span><span class="sf-label">DMR</span>&nbsp;<span class="sf-state" id="sf-dmr-state">Idle</span></div>
+                    <div class="sf-sep"></div>
+                    <div class="sf-item" id="sf-as"><span class="sf-dot"></span><span class="sf-label">AS</span>&nbsp;<span class="sf-state" id="sf-as-state">Idle</span></div>
+                    <div class="sf-sep"></div>
+                    <div class="sf-item" id="sf-tr"><span class="sf-dot"></span><span class="sf-label">Trunk</span>&nbsp;<span class="sf-state" id="sf-tr-state">Idle</span></div>
+                    <div class="sf-sep"></div>
+                    <div class="sf-item" id="sf-sdr"><span class="sf-dot"></span><span class="sf-label">SDR</span>&nbsp;<span class="sf-state" id="sf-sdr-state">Offline</span></div>
+                    <div class="sf-sep"></div>
+                    <div class="sf-item" id="sf-ysf"><span class="sf-dot"></span><span class="sf-label">YSF</span>&nbsp;<span class="sf-state" id="sf-ysf-state">Idle</span></div>
+                </div>
 
                 <!-- ACTIVE NOW -->
                 <div id="activeNowWrap" class="active-now-wrap">
@@ -7413,7 +7455,7 @@ registerProcessor('pcm-ring-processor', PCMRingProcessor);
                         var now = row.classList.contains(info.cls);
                         if (now !== _rowActive[rowId]) {
                             _rowActive[rowId] = now;
-                            anUpdate(info.src, now);
+                            if (now) setVolBarSrc(info.src);
                         }
                         updatePills();
                     });
@@ -7464,6 +7506,198 @@ registerProcessor('pcm-ring-processor', PCMRingProcessor);
             setVolBarSrc('dmr');
         });
 
+    })();
+
+    /* ---- ACTIVITY LOG + FOOTER IIFE ---- */
+    (function() {
+        var LOG_MAX = 150;
+        var _log = [];
+        var _logEl = null;
+        var _hasEntries = false;
+        var _srcLabel = { dmr: 'DMR', as: 'AS', tr: 'TRUNK', sdr: 'SDR', ysf: 'YSF' };
+
+        function ts() {
+            var d = new Date();
+            return d.toTimeString().slice(0, 8);
+        }
+
+        function escH(s) {
+            return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        function addEntry(src, text, extra) {
+            if (!_logEl) _logEl = document.getElementById('actLogEntries');
+            _log.unshift({ t: ts(), src: src, text: escH(text), extra: escH(extra || '') });
+            if (_log.length > LOG_MAX) _log.pop();
+            _hasEntries = true;
+            renderLog();
+        }
+        window.addLogEntry = addEntry;
+
+        function renderLog() {
+            if (!_logEl) return;
+            var html = '';
+            _log.forEach(function(e) {
+                html += '<div class="log-entry">' +
+                    '<span class="log-ts">' + e.t + '</span>' +
+                    '<span class="log-src b-' + e.src + '">' + (_srcLabel[e.src] || e.src.toUpperCase()) + '</span>' +
+                    '<span class="log-text">' + e.text + '</span>' +
+                    (e.extra ? '<span class="log-extra">' + e.extra + '</span>' : '') +
+                    '</div>';
+            });
+            _logEl.innerHTML = html || '<div class="log-empty">Waiting for activity…</div>';
+        }
+
+        function updateClock() {
+            var el = document.getElementById('actLogTime');
+            if (el) el.textContent = ts();
+        }
+        setInterval(updateClock, 1000);
+
+        /* Watch DMR tx call */
+        var _dmrCall = '';
+        function watchDmrTx() {
+            var el = document.getElementById('dmrActiveCall');
+            if (!el) return;
+            new MutationObserver(function() {
+                var call = el.textContent.trim();
+                if (call && call !== _dmrCall) {
+                    _dmrCall = call;
+                    var mode = (document.getElementById('modeValue') || {}).textContent || '';
+                    var tg   = (document.getElementById('tgValue')   || {}).textContent || '';
+                    var tgn  = (document.getElementById('tgValueName') || {}).textContent || '';
+                    addEntry('dmr',
+                        call + (tg ? ' · TG ' + tg : '') + (tgn ? ' – ' + tgn : ''),
+                        mode);
+                } else if (!call) { _dmrCall = ''; }
+            }).observe(el, { childList: true, characterData: true, subtree: true });
+        }
+
+        /* Watch Trunk active TG */
+        var _trTg = '';
+        function watchTrTg() {
+            var el = document.getElementById('trTgBadge');
+            if (!el) return;
+            new MutationObserver(function() {
+                var tg = el.textContent.trim();
+                if (tg && tg !== '--' && tg !== _trTg) {
+                    _trTg = tg;
+                    var sys = (document.getElementById('trSystemBadge') || {}).textContent || '';
+                    addEntry('tr', (sys && sys !== '--' ? sys + ' · ' : '') + tg);
+                }
+            }).observe(el, { childList: true, characterData: true, subtree: true });
+        }
+
+        /* Watch SDR frequency */
+        var _sdrFreq = '';
+        function watchSdrFreq() {
+            var el = document.getElementById('sdrFreqBadge');
+            if (!el) return;
+            new MutationObserver(function() {
+                var freq = el.textContent.trim();
+                if (freq && freq !== '--' && freq !== _sdrFreq) {
+                    _sdrFreq = freq;
+                    var label = (document.getElementById('sdrLabelBadge') || {}).textContent || '';
+                    addEntry('sdr', freq + (label ? ' – ' + label : ''));
+                }
+            }).observe(el, { childList: true, characterData: true, subtree: true });
+        }
+
+        /* Watch AllStar state changes */
+        var _asKey = '';
+        function watchAsState() {
+            var el = document.getElementById('asStateBadge');
+            if (!el) return;
+            new MutationObserver(function() {
+                var state = el.textContent.trim();
+                var node  = (document.getElementById('asDirectLinkNode') || {}).textContent || '';
+                var key = state + '|' + node;
+                if (key !== _asKey && (state || node)) {
+                    _asKey = key;
+                    addEntry('as', state + (node ? ' · ' + node : ''));
+                }
+            }).observe(el, { childList: true, characterData: true, subtree: true, attributes: true });
+        }
+
+        /* Watch YSF reflector */
+        var _ysfRef = '';
+        function watchYsfRef() {
+            var el = document.getElementById('ysfReflectorBadge');
+            if (!el) return;
+            new MutationObserver(function() {
+                var ref = el.textContent.trim();
+                if (ref && ref !== _ysfRef) {
+                    _ysfRef = ref;
+                    addEntry('ysf', ref);
+                }
+            }).observe(el, { childList: true, characterData: true, subtree: true });
+        }
+
+        /* Footer status strip */
+        function sfSet(id, stId, cls, state) {
+            var el = document.getElementById(id);
+            var st = document.getElementById(stId);
+            if (el) el.className = 'sf-item ' + cls;
+            if (st) st.textContent = state;
+        }
+
+        function updateFooter() {
+            /* DMR */
+            var dmrRow = document.getElementById('dmrSection');
+            if (dmrRow) {
+                var rx = dmrRow.classList.contains('rx-active');
+                var on = dmrRow.classList.contains('audio-on');
+                sfSet('sf-dmr', 'sf-dmr-state', rx ? 'sf-active' : on ? 'sf-idle' : '', rx ? 'Active' : on ? 'Standby' : 'Muted');
+            }
+            /* AS */
+            var asRow = document.getElementById('asSidebarSection');
+            if (asRow) {
+                var rx = asRow.classList.contains('as-rx');
+                var on = asRow.classList.contains('audio-on');
+                var stateTxt = (document.getElementById('asStateBadge') || {}).textContent || '';
+                sfSet('sf-as', 'sf-as-state', rx ? 'sf-active' : (on || stateTxt) ? 'sf-idle' : '', rx ? 'Active' : stateTxt || (on ? 'Standby' : 'Muted'));
+            }
+            /* Trunk */
+            var trRow = document.getElementById('trSection');
+            if (trRow) {
+                var rx = trRow.classList.contains('tr-active');
+                var on = trRow.classList.contains('audio-on');
+                var pausedEl = document.getElementById('trPausedBadge');
+                var isPaused = pausedEl && pausedEl.style.display !== 'none';
+                sfSet('sf-tr', 'sf-tr-state', rx ? 'sf-active' : on ? 'sf-scan' : '', rx ? 'Active' : isPaused ? 'Paused' : on ? 'Scanning' : 'Muted');
+            }
+            /* SDR */
+            var sdrRow = document.getElementById('sdrSection');
+            if (sdrRow) {
+                var rx = sdrRow.classList.contains('rx-active');
+                var on = sdrRow.classList.contains('audio-on');
+                var offEl = document.getElementById('sdrOfflineBadge');
+                var isOff = offEl && offEl.style.display !== 'none';
+                var freq  = (document.getElementById('sdrFreqBadge') || {}).textContent || '';
+                sfSet('sf-sdr', 'sf-sdr-state', isOff ? 'sf-err' : rx ? 'sf-active' : on ? 'sf-scan' : '', isOff ? 'Offline' : rx ? (freq || 'Active') : on ? 'Scanning' : 'Muted');
+            }
+            /* YSF */
+            var ysfRow = document.getElementById('ysfSection');
+            if (ysfRow) {
+                var rx = ysfRow.classList.contains('rx-active');
+                var on = ysfRow.classList.contains('audio-on');
+                var offEl = document.getElementById('ysfOfflineBadge');
+                var isOff = offEl && offEl.style.display !== 'none';
+                sfSet('sf-ysf', 'sf-ysf-state', isOff ? 'sf-err' : rx ? 'sf-active' : on ? 'sf-idle' : '', isOff ? 'Offline' : rx ? 'Active' : on ? 'Idle' : 'Muted');
+            }
+        }
+        setInterval(updateFooter, 2000);
+
+        document.addEventListener('DOMContentLoaded', function() {
+            _logEl = document.getElementById('actLogEntries');
+            watchDmrTx();
+            watchTrTg();
+            watchSdrFreq();
+            watchAsState();
+            watchYsfRef();
+            updateClock();
+            updateFooter();
+        });
     })();
     </script>
 </body>
