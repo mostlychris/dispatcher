@@ -2605,7 +2605,7 @@ HTML = '''
         .b-ysf { background:#2a1a2a; color:#d2a8ff; border-color:#4a2a4a; }
 
         /* ---- ACTIVITY LOG ---- */
-        .act-log-wrap { flex: none; height: calc(100vh - 180px); display: flex; flex-direction: column; overflow: hidden; background: var(--bg-panel); }
+        .act-log-wrap { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; background: var(--bg-panel); }
         .act-log-header { display: flex; align-items: center; justify-content: space-between; padding: 9px 14px; border-bottom: 1px solid rgba(255,255,255,0.05); flex-shrink: 0; }
         .act-log-title { font-size: 11px; font-weight: 600; color: #555; letter-spacing: 1.2px; text-transform: uppercase; }
         .act-log-meta { display: flex; align-items: center; gap: 10px; }
@@ -2621,7 +2621,7 @@ HTML = '''
         .log-empty { padding: 24px 14px; font-size: 11px; color: #333; text-align: center; letter-spacing: 0.5px; }
 
         /* ---- SOURCE STATUS FOOTER ---- */
-        .src-footer { display: flex; align-items: stretch; height: 56px; background: var(--bg-panel); border-top: 1px solid rgba(255,255,255,0.06); flex-shrink: 0; overflow: hidden; margin-top: auto; }
+        .src-footer { display: flex; align-items: stretch; height: 56px; background: var(--bg-panel); border-top: 1px solid rgba(255,255,255,0.06); flex-shrink: 0; overflow: hidden; }
         .sf-item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 0 12px; min-width: 0; cursor: pointer; user-select: none; flex: 1; }
         .sf-item:hover .sf-label, .sf-item:hover .sf-state { opacity: 0.75; }
         .sf-item:active { opacity: 0.6; }
@@ -2650,10 +2650,10 @@ HTML = '''
             font-size: 11px; font-weight: 700; letter-spacing: 2px;
             color: var(--text-primary); text-transform: uppercase; flex-shrink: 0;
         }
-        .uni-pills { display: flex; gap: 4px; flex: 1; justify-content: center; }
+        .uni-pills { display: flex; gap: 4px; flex: 1; justify-content: center; min-width: 0; }
         .uni-pill {
             display: flex; align-items: center; justify-content: center; gap: 4px;
-            width: 54px; height: 26px;
+            flex: 1; max-width: 54px; min-width: 36px; height: 26px;
             border-radius: 4px; cursor: pointer;
             border: 1px solid rgba(255,255,255,0.07);
             background: rgba(255,255,255,0.03);
@@ -2669,6 +2669,11 @@ HTML = '''
         .uni-pill.p-on .u-dot { background: #3fb950; box-shadow: 0 0 4px #3fb950; }
         .uni-pill.p-rx .u-dot { background: #3fb950; box-shadow: 0 0 6px #3fb950; animation: txDotPulse 0.8s ease-in-out infinite; }
         .uni-topbar-right { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+        @media (max-width: 540px) {
+            .uni-title { display: none; }
+            .uni-pill { font-size: 9px; gap: 3px; }
+            .uni-topbar { gap: 6px; padding: 0 8px; }
+        }
         .uni-icon-btn {
             width: 26px; height: 26px; border-radius: 4px; padding: 0;
             background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07);
