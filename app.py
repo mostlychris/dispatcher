@@ -7643,22 +7643,25 @@ registerProcessor('pcm-ring-processor', PCMRingProcessor);
             }).observe(el, { childList: true, characterData: true, subtree: true, attributes: true });
         }
 
-        /* Watch YSF reflector */
-        var _ysfRef = '';
+        /* Watch YSF — trigger on rx-active class, read callsign + reflector */
+        var _ysfSrc = '';
         function watchYsfRef() {
-            var el = document.getElementById('ysfReflectorBadge');
-            if (!el) return;
+            var row = document.getElementById('ysfSection');
+            if (!row) return;
             new MutationObserver(function() {
-                var ref = el.textContent.trim();
-                if (ref) {
-                    if (ref !== _ysfRef) {
-                        _ysfRef = ref;
+                var active = row.classList.contains('rx-active');
+                if (active) {
+                    var src = (document.getElementById('ysfSourceBadge')   || {}).textContent.trim();
+                    var ref = (document.getElementById('ysfReflectorBadge') || {}).textContent.trim();
+                    var key = src || ref;
+                    if (key && key !== _ysfSrc) {
+                        _ysfSrc = key;
                         if (srcEnabled('ysf')) {
-                            addEntry('ysf', ref);
+                            addEntry('ysf', (src || '—') + (ref ? ' · ' + ref : ''));
                         }
                     }
-                } else { _ysfRef = ''; }
-            }).observe(el, { childList: true, characterData: true, subtree: true });
+                } else { _ysfSrc = ''; }
+            }).observe(row, { attributes: true, attributeFilter: ['class'] });
         }
 
         /* Footer status strip */
