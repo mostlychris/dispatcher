@@ -2975,6 +2975,11 @@ HTML = '''
                             <button class="btn-save-fav" onclick="saveFavorite()" title="Save to favorites for current network">&#9733; Fav</button>
                         </div>
                         <div id="tuneStatus" style="font-size:10px;min-height:14px;padding-top:3px;color:#aaa;"></div>
+                        <!-- Favorites -->
+                        <div style="margin-top:10px;padding-top:10px;border-top:1px solid #2a2a2a;">
+                            <div class="qt-section-label" style="margin-bottom:6px;">FAVORITES</div>
+                            <div id="dmrFavList" style="display:flex;flex-wrap:wrap;gap:5px;"></div>
+                        </div>
                     </div>
                 </div>
 
@@ -4175,12 +4180,47 @@ registerProcessor('pcm-ring-processor', PCMRingProcessor);
 
         function openDmrModal() {
             document.getElementById('dmrModal').style.display = 'flex';
+            loadDmrFavs();
         }
         function closeDmrModal() {
             document.getElementById('dmrModal').style.display = 'none';
         }
         function closeDmrModalIfBackdrop(e) {
             if (e.target === document.getElementById('dmrModal')) closeDmrModal();
+        }
+
+        async function loadDmrFavs() {
+            const el = document.getElementById('dmrFavList');
+            if (!el) return;
+            try {
+                const res  = await fetch('/api/favorites');
+                const favs = await res.json();
+                const network = currentMode === 'BrandMeister' ? 'BM' : 'TGIF';
+                const list = (favs[network] || []);
+                if (!list.length) {
+                    el.innerHTML = '<div class="qt-empty" style="font-size:10px;">None saved</div>';
+                    return;
+                }
+                el.innerHTML = list.map(f => {
+                    const label = f.tg + (f.name ? ' · ' + f.name : '');
+                    return `<div class="fav-entry">
+                        <button class="btn-fav-tune" onclick="dmrFavTune('${f.tg}')" title="${label}">${label}</button>
+                        <button class="btn-fav-del" onclick="dmrRemoveFav('${network}','${f.tg}')">&#10005;</button>
+                    </div>`;
+                }).join('');
+            } catch(e) { el.innerHTML = '<div class="qt-empty" style="font-size:10px;color:#f88;">Load error</div>'; }
+        }
+
+        function dmrFavTune(tg) {
+            document.getElementById('tgInput').value = tg;
+            tuneTG();
+        }
+
+        async function dmrRemoveFav(network, tg) {
+            try {
+                await fetch('/api/favorites/' + network + '/' + tg, {method: 'DELETE'});
+                loadDmrFavs();
+            } catch(e) {}
         }
 
         function openSettingsModal()  {
@@ -5444,6 +5484,7 @@ registerProcessor('pcm-ring-processor', PCMRingProcessor);
                 log(data.message, data.ok ? 'ok' : 'warn');
                 const open = document.getElementById('quickTuneModal').style.display === 'flex';
                 if (open) loadQuickTune();
+                if (document.getElementById('dmrModal').style.display === 'flex') loadDmrFavs();
             } catch(e) { log('Save favorite failed: ' + e, 'error'); }
         }
 
