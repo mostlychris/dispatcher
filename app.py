@@ -2622,7 +2622,9 @@ HTML = '''
 
         /* ---- SOURCE STATUS FOOTER ---- */
         .src-footer { display: flex; align-items: center; height: 46px; background: var(--bg-panel); border-top: 1px solid rgba(255,255,255,0.06); flex-shrink: 0; overflow: hidden; margin-top: auto; }
-        .sf-item { display: flex; align-items: center; gap: 5px; padding: 0 12px; min-width: 0; }
+        .sf-item { display: flex; align-items: center; gap: 5px; padding: 0 12px; min-width: 0; cursor: pointer; user-select: none; }
+        .sf-item:hover .sf-label, .sf-item:hover .sf-state { opacity: 0.75; }
+        .sf-item:active { opacity: 0.6; }
         .sf-sep { width: 1px; height: 22px; background: rgba(255,255,255,0.07); flex-shrink: 0; }
         .sf-dot { width: 7px; height: 7px; border-radius: 50%; background: #2a2a2a; flex-shrink: 0; transition: background 0.3s, box-shadow 0.3s; }
         .sf-item.sf-active .sf-dot { background: #3cb860; box-shadow: 0 0 6px rgba(60,200,80,0.5); }
@@ -2910,15 +2912,15 @@ HTML = '''
 
                 <!-- SOURCE STATUS FOOTER -->
                 <div class="src-footer">
-                    <div class="sf-item" id="sf-dmr"><span class="sf-dot"></span><span class="sf-label">DMR</span>&nbsp;<span class="sf-state" id="sf-dmr-state">Idle</span></div>
+                    <div class="sf-item" id="sf-dmr" onclick="openDmrModal()"><span class="sf-dot"></span><span class="sf-label">DMR</span>&nbsp;<span class="sf-state" id="sf-dmr-state">Idle</span></div>
                     <div class="sf-sep"></div>
-                    <div class="sf-item" id="sf-as"><span class="sf-dot"></span><span class="sf-label">AS</span>&nbsp;<span class="sf-state" id="sf-as-state">Idle</span></div>
+                    <div class="sf-item" id="sf-as" onclick="openAsModal()"><span class="sf-dot"></span><span class="sf-label">AS</span>&nbsp;<span class="sf-state" id="sf-as-state">Idle</span></div>
                     <div class="sf-sep"></div>
-                    <div class="sf-item" id="sf-tr"><span class="sf-dot"></span><span class="sf-label">Trunk</span>&nbsp;<span class="sf-state" id="sf-tr-state">Idle</span></div>
+                    <div class="sf-item" id="sf-tr" onclick="openTrModal()"><span class="sf-dot"></span><span class="sf-label">Trunk</span>&nbsp;<span class="sf-state" id="sf-tr-state">Idle</span></div>
                     <div class="sf-sep"></div>
-                    <div class="sf-item" id="sf-sdr"><span class="sf-dot"></span><span class="sf-label">SDR</span>&nbsp;<span class="sf-state" id="sf-sdr-state">Offline</span></div>
+                    <div class="sf-item" id="sf-sdr" onclick="openSdrModal()"><span class="sf-dot"></span><span class="sf-label">SDR</span>&nbsp;<span class="sf-state" id="sf-sdr-state">Offline</span></div>
                     <div class="sf-sep"></div>
-                    <div class="sf-item" id="sf-ysf"><span class="sf-dot"></span><span class="sf-label">YSF</span>&nbsp;<span class="sf-state" id="sf-ysf-state">Idle</span></div>
+                    <div class="sf-item" id="sf-ysf" onclick="openYsfModal()"><span class="sf-dot"></span><span class="sf-label">YSF</span>&nbsp;<span class="sf-state" id="sf-ysf-state">Idle</span></div>
                 </div>
 
                 <!-- ACTIVE NOW -->
