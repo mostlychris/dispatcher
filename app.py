@@ -2605,7 +2605,7 @@ HTML = '''
         .b-ysf { background:#2a1a2a; color:#d2a8ff; border-color:#4a2a4a; }
 
         /* ---- ACTIVITY LOG ---- */
-        .act-log-wrap { flex: none; height: calc(100vh - 170px); display: flex; flex-direction: column; overflow: hidden; background: var(--bg-panel); }
+        .act-log-wrap { flex: none; height: calc(100vh - 180px); display: flex; flex-direction: column; overflow: hidden; background: var(--bg-panel); }
         .act-log-header { display: flex; align-items: center; justify-content: space-between; padding: 9px 14px; border-bottom: 1px solid rgba(255,255,255,0.05); flex-shrink: 0; }
         .act-log-title { font-size: 11px; font-weight: 600; color: #555; letter-spacing: 1.2px; text-transform: uppercase; }
         .act-log-meta { display: flex; align-items: center; gap: 10px; }
@@ -2621,18 +2621,19 @@ HTML = '''
         .log-empty { padding: 24px 14px; font-size: 11px; color: #333; text-align: center; letter-spacing: 0.5px; }
 
         /* ---- SOURCE STATUS FOOTER ---- */
-        .src-footer { display: flex; align-items: center; height: 46px; background: var(--bg-panel); border-top: 1px solid rgba(255,255,255,0.06); flex-shrink: 0; overflow: hidden; margin-top: auto; }
-        .sf-item { display: flex; align-items: center; gap: 5px; padding: 0 12px; min-width: 0; cursor: pointer; user-select: none; }
+        .src-footer { display: flex; align-items: stretch; height: 56px; background: var(--bg-panel); border-top: 1px solid rgba(255,255,255,0.06); flex-shrink: 0; overflow: hidden; margin-top: auto; }
+        .sf-item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 0 12px; min-width: 0; cursor: pointer; user-select: none; flex: 1; }
         .sf-item:hover .sf-label, .sf-item:hover .sf-state { opacity: 0.75; }
         .sf-item:active { opacity: 0.6; }
-        .sf-sep { width: 1px; height: 22px; background: rgba(255,255,255,0.07); flex-shrink: 0; }
-        .sf-dot { width: 7px; height: 7px; border-radius: 50%; background: #2a2a2a; flex-shrink: 0; transition: background 0.3s, box-shadow 0.3s; }
+        .sf-top { display: flex; align-items: center; gap: 4px; }
+        .sf-sep { width: 1px; align-self: stretch; margin: 8px 0; background: rgba(255,255,255,0.07); flex-shrink: 0; }
+        .sf-dot { width: 6px; height: 6px; border-radius: 50%; background: #2a2a2a; flex-shrink: 0; transition: background 0.3s, box-shadow 0.3s; }
         .sf-item.sf-active .sf-dot { background: #3cb860; box-shadow: 0 0 6px rgba(60,200,80,0.5); }
         .sf-item.sf-idle   .sf-dot { background: #445; }
         .sf-item.sf-scan   .sf-dot { background: #a5b4fc; }
         .sf-item.sf-err    .sf-dot { background: #f88; }
-        .sf-label { font-size: 10px; font-weight: 700; color: #555; letter-spacing: 0.5px; text-transform: uppercase; flex-shrink: 0; }
-        .sf-state { font-size: 10px; color: #444; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 90px; }
+        .sf-label { font-size: 10px; font-weight: 700; color: #555; letter-spacing: 0.5px; text-transform: uppercase; }
+        .sf-state { font-size: 10px; color: #444; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100px; }
         .sf-item.sf-active .sf-label, .sf-item.sf-active .sf-state { color: #3cb860; }
         .sf-item.sf-scan   .sf-state { color: #a5b4fc; }
         .sf-item.sf-err    .sf-label, .sf-item.sf-err    .sf-state { color: #f88; }
@@ -2912,15 +2913,15 @@ HTML = '''
 
                 <!-- SOURCE STATUS FOOTER -->
                 <div class="src-footer">
-                    <div class="sf-item" id="sf-dmr" onclick="openDmrModal()"><span class="sf-dot"></span><span class="sf-label">DMR</span>&nbsp;<span class="sf-state" id="sf-dmr-state">Idle</span></div>
+                    <div class="sf-item" id="sf-dmr" onclick="openDmrModal()"><div class="sf-top"><span class="sf-dot"></span><span class="sf-label">DMR</span></div><span class="sf-state" id="sf-dmr-state">Idle</span></div>
                     <div class="sf-sep"></div>
-                    <div class="sf-item" id="sf-as" onclick="openAsModal()"><span class="sf-dot"></span><span class="sf-label">AS</span>&nbsp;<span class="sf-state" id="sf-as-state">Idle</span></div>
+                    <div class="sf-item" id="sf-as" onclick="openAsModal()"><div class="sf-top"><span class="sf-dot"></span><span class="sf-label">AS</span></div><span class="sf-state" id="sf-as-state">Idle</span></div>
                     <div class="sf-sep"></div>
-                    <div class="sf-item" id="sf-tr" onclick="openTrModal()"><span class="sf-dot"></span><span class="sf-label">Trunk</span>&nbsp;<span class="sf-state" id="sf-tr-state">Idle</span></div>
+                    <div class="sf-item" id="sf-tr" onclick="openTrModal()"><div class="sf-top"><span class="sf-dot"></span><span class="sf-label">Trunk</span></div><span class="sf-state" id="sf-tr-state">Idle</span></div>
                     <div class="sf-sep"></div>
-                    <div class="sf-item" id="sf-sdr" onclick="openSdrModal()"><span class="sf-dot"></span><span class="sf-label">SDR</span>&nbsp;<span class="sf-state" id="sf-sdr-state">Offline</span></div>
+                    <div class="sf-item" id="sf-sdr" onclick="openSdrModal()"><div class="sf-top"><span class="sf-dot"></span><span class="sf-label">SDR</span></div><span class="sf-state" id="sf-sdr-state">Offline</span></div>
                     <div class="sf-sep"></div>
-                    <div class="sf-item" id="sf-ysf" onclick="openYsfModal()"><span class="sf-dot"></span><span class="sf-label">YSF</span>&nbsp;<span class="sf-state" id="sf-ysf-state">Idle</span></div>
+                    <div class="sf-item" id="sf-ysf" onclick="openYsfModal()"><div class="sf-top"><span class="sf-dot"></span><span class="sf-label">YSF</span></div><span class="sf-state" id="sf-ysf-state">Idle</span></div>
                 </div>
 
                 <!-- ACTIVE NOW -->
