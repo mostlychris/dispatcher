@@ -2631,8 +2631,8 @@ HTML = '''
         .sf-item.sf-idle   .sf-dot { background: #445; }
         .sf-item.sf-scan   .sf-dot { background: #a5b4fc; }
         .sf-item.sf-err    .sf-dot { background: #f88; }
-        .sf-label { font-size: 10px; font-weight: 700; color: #555; letter-spacing: 0.5px; text-transform: uppercase; }
-        .sf-state { font-size: 10px; color: #444; }
+        .sf-label { font-size: 10px; font-weight: 700; color: #555; letter-spacing: 0.5px; text-transform: uppercase; flex-shrink: 0; }
+        .sf-state { font-size: 10px; color: #444; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 90px; }
         .sf-item.sf-active .sf-label, .sf-item.sf-active .sf-state { color: #3cb860; }
         .sf-item.sf-scan   .sf-state { color: #a5b4fc; }
         .sf-item.sf-err    .sf-label, .sf-item.sf-err    .sf-state { color: #f88; }
@@ -7678,15 +7678,21 @@ registerProcessor('pcm-ring-processor', PCMRingProcessor);
             if (dmrRow) {
                 var rx = dmrRow.classList.contains('rx-active');
                 var on = dmrRow.classList.contains('audio-on');
-                sfSet('sf-dmr', 'sf-dmr-state', rx ? 'sf-active' : on ? 'sf-idle' : '', rx ? 'Active' : on ? 'Standby' : 'Muted');
+                var tg  = (document.getElementById('tgValue')     || {}).textContent.trim();
+                var tgn = (document.getElementById('tgValueName') || {}).textContent.trim();
+                var dmrLabel = rx ? (tgn || (tg ? 'TG ' + tg : 'Active')) : on ? 'Standby' : 'Muted';
+                sfSet('sf-dmr', 'sf-dmr-state', rx ? 'sf-active' : on ? 'sf-idle' : '', dmrLabel);
             }
             /* AS */
             var asRow = document.getElementById('asSidebarSection');
             if (asRow) {
                 var rx = asRow.classList.contains('as-rx');
                 var on = asRow.classList.contains('audio-on');
-                var stateTxt = (document.getElementById('asStateBadge') || {}).textContent || '';
-                sfSet('sf-as', 'sf-as-state', rx ? 'sf-active' : (on || stateTxt) ? 'sf-idle' : '', rx ? 'Active' : stateTxt || (on ? 'Standby' : 'Muted'));
+                var stateTxt = (document.getElementById('asStateBadge')    || {}).textContent.trim();
+                var node     = (document.getElementById('asDirectLinkNode') || {}).textContent.trim() ||
+                               (document.getElementById('asNodeBadge')      || {}).textContent.trim();
+                var asLabel = rx ? (node || 'Active') : stateTxt || (on ? 'Standby' : 'Muted');
+                sfSet('sf-as', 'sf-as-state', rx ? 'sf-active' : (on || stateTxt) ? 'sf-idle' : '', asLabel);
             }
             /* Trunk */
             var trRow = document.getElementById('trSection');
@@ -7714,7 +7720,9 @@ registerProcessor('pcm-ring-processor', PCMRingProcessor);
                 var on = ysfRow.classList.contains('audio-on');
                 var offEl = document.getElementById('ysfOfflineBadge');
                 var isOff = offEl && offEl.style.display !== 'none';
-                sfSet('sf-ysf', 'sf-ysf-state', isOff ? 'sf-err' : rx ? 'sf-active' : on ? 'sf-idle' : '', isOff ? 'Offline' : rx ? 'Active' : on ? 'Idle' : 'Muted');
+                var ref   = (document.getElementById('ysfReflectorBadge') || {}).textContent.trim();
+                var ysfLabel = isOff ? 'Offline' : rx ? (ref || 'Active') : on ? (ref || 'Idle') : 'Muted';
+                sfSet('sf-ysf', 'sf-ysf-state', isOff ? 'sf-err' : rx ? 'sf-active' : on ? 'sf-idle' : '', ysfLabel);
             }
         }
         setInterval(updateFooter, 2000);
