@@ -3000,8 +3000,11 @@ HTML = '''
                                 position:relative;box-shadow:0 8px 32px rgba(0,0,0,0.7);">
                         <div class="modal-header-row" style="display:flex;align-items:center;margin-bottom:12px;flex-shrink:0;">
                             <h3 style="margin:0;font-size:14px;color:#aaa;letter-spacing:1px;">&#9889; ALLSTAR CONTROLS</h3>
+                            <button onclick="openAsQuickTuneModal()"
+                                    style="margin-left:auto;background:#222;border:1px solid #444;color:#ffa657;border-radius:4px;
+                                           padding:2px 9px;font-size:11px;cursor:pointer;white-space:nowrap;">&#9733; Favorites</button>
                             <button onclick="closeAsModal()"
-                                    style="margin-left:auto;background:none;border:none;color:#888;font-size:20px;cursor:pointer;">&#10005;</button>
+                                    style="margin-left:8px;background:none;border:none;color:#888;font-size:20px;cursor:pointer;">&#10005;</button>
                         </div>
                         <div style="overflow-y:auto;flex:1;min-height:0;">
                             <div style="display:flex;gap:6px;margin-bottom:10px;align-items:center;flex-wrap:wrap;">
@@ -7807,8 +7810,8 @@ registerProcessor('pcm-ring-processor', PCMRingProcessor);
                 var stateTxt = (document.getElementById('asStateBadge')    || {}).textContent.trim();
                 var node     = (document.getElementById('asDirectLinkNode') || {}).textContent.trim() ||
                                (document.getElementById('asNodeBadge')      || {}).textContent.trim();
-                var asLabel = rx ? (node || 'Active') : stateTxt || (on ? 'Standby' : 'Muted');
-                sfSet('sf-as', 'sf-as-state', rx ? 'sf-active' : (on || stateTxt) ? 'sf-idle' : '', asLabel);
+                var asLabel = rx ? (node || 'Active') : node ? node : stateTxt || (on ? 'Standby' : 'Muted');
+                sfSet('sf-as', 'sf-as-state', rx ? 'sf-active' : (node || on || stateTxt) ? 'sf-idle' : '', asLabel);
             }
             /* Trunk */
             var trRow = document.getElementById('trSection');
