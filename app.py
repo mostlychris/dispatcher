@@ -2622,18 +2622,18 @@ HTML = '''
 
         /* ---- SOURCE STATUS FOOTER ---- */
         .src-footer { display: flex; align-items: stretch; height: 56px; background: var(--bg-panel); border-top: 1px solid rgba(255,255,255,0.06); flex-shrink: 0; overflow: hidden; }
-        .sf-item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 0 12px; min-width: 0; cursor: pointer; user-select: none; flex: 1; }
+        .sf-item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 0 8px; min-width: 0; overflow: hidden; cursor: pointer; user-select: none; flex: 1; }
         .sf-item:hover .sf-label, .sf-item:hover .sf-state { opacity: 0.75; }
         .sf-item:active { opacity: 0.6; }
-        .sf-top { display: flex; align-items: center; gap: 4px; }
+        .sf-top { display: flex; align-items: center; gap: 4px; max-width: 100%; }
         .sf-sep { width: 1px; align-self: stretch; margin: 8px 0; background: rgba(255,255,255,0.07); flex-shrink: 0; }
         .sf-dot { width: 6px; height: 6px; border-radius: 50%; background: #2a2a2a; flex-shrink: 0; transition: background 0.3s, box-shadow 0.3s; }
         .sf-item.sf-active .sf-dot { background: #3cb860; box-shadow: 0 0 6px rgba(60,200,80,0.5); }
         .sf-item.sf-idle   .sf-dot { background: #445; }
         .sf-item.sf-scan   .sf-dot { background: #a5b4fc; }
         .sf-item.sf-err    .sf-dot { background: #f88; }
-        .sf-label { font-size: 10px; font-weight: 700; color: #555; letter-spacing: 0.5px; text-transform: uppercase; }
-        .sf-state { font-size: 10px; color: #444; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100px; }
+        .sf-label { font-size: 10px; font-weight: 700; color: #555; letter-spacing: 0.5px; text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+        .sf-state { font-size: 10px; color: #444; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; text-align: center; }
         .sf-item.sf-active .sf-label, .sf-item.sf-active .sf-state { color: #3cb860; }
         .sf-item.sf-scan   .sf-state { color: #a5b4fc; }
         .sf-item.sf-err    .sf-label, .sf-item.sf-err    .sf-state { color: #f88; }
