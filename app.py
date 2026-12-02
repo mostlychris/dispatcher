@@ -1707,7 +1707,7 @@ HTML = '''
         .header-time   { font-size: 11px; color: var(--text-muted); }
 
         /* ---- MAIN LAYOUT ---- */
-        .app-body { display: grid; grid-template-columns: 1fr; gap: 0; height: calc(100vh - 37px); }
+        .app-body { display: flex; flex-direction: column; gap: 0; height: calc(100vh - 42px); }
 
 
         .stat-row {
@@ -2591,24 +2591,123 @@ HTML = '''
             /* Trunk: hide secondary buttons on mobile — still accessible via ☰ modal */
             .tr-mob-hide { display: none !important; }
         }
+
+        /* ---- UNIFIED TOP BAR ---- */
+        .uni-topbar {
+            display: flex; align-items: center; gap: 10px;
+            padding: 0 12px; height: 42px;
+            background: var(--bg-header-bar);
+            border-bottom: 1px solid var(--border);
+            flex-shrink: 0;
+        }
+        .uni-title {
+            font-size: 11px; font-weight: 700; letter-spacing: 2px;
+            color: var(--text-primary); text-transform: uppercase; flex-shrink: 0;
+        }
+        .uni-pills { display: flex; gap: 4px; flex: 1; justify-content: center; }
+        .uni-pill {
+            display: flex; align-items: center; justify-content: center; gap: 4px;
+            width: 54px; height: 26px;
+            border-radius: 4px; cursor: pointer;
+            border: 1px solid rgba(255,255,255,0.07);
+            background: rgba(255,255,255,0.03);
+            font-size: 10px; font-weight: 600; color: #555;
+            letter-spacing: 0.5px; text-transform: uppercase;
+            user-select: none;
+            transition: background 0.15s, border-color 0.15s, color 0.15s;
+        }
+        .uni-pill:hover { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.12); color: #888; }
+        .uni-pill.p-on { background: #0d1a2a; border-color: #2a4a7f; color: #7ec8ff; }
+        .uni-pill.p-muted { background: rgba(255,255,255,0.02); border-color: rgba(255,255,255,0.04); color: #3a3a3a; text-decoration: line-through; text-decoration-color: #555; }
+        .uni-pill .u-dot { width: 5px; height: 5px; border-radius: 50%; background: #333; flex-shrink: 0; transition: background 0.2s; }
+        .uni-pill.p-on .u-dot { background: #3fb950; box-shadow: 0 0 4px #3fb950; }
+        .uni-pill.p-rx .u-dot { background: #3fb950; box-shadow: 0 0 6px #3fb950; animation: txDotPulse 0.8s ease-in-out infinite; }
+        .uni-topbar-right { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+        .uni-icon-btn {
+            width: 26px; height: 26px; border-radius: 4px; padding: 0;
+            background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07);
+            color: #777; font-size: 13px; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            font-family: inherit;
+        }
+        .uni-icon-btn:hover { background: rgba(255,255,255,0.08); color: #bbb; }
+
+        /* ---- ACTIVE NOW ---- */
+        .active-now-wrap {
+            display: none; padding: 8px 10px 6px;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+            background: var(--bg-panel);
+        }
+        .active-now-wrap.has-cards { display: block; }
+        .an-label {
+            font-size: 9px; font-weight: 700; letter-spacing: 1.4px;
+            color: #444; text-transform: uppercase; margin-bottom: 6px;
+        }
+        .an-cards { display: flex; flex-direction: column; gap: 5px; }
+        .an-card {
+            display: flex; align-items: center; gap: 9px;
+            background: rgba(255,255,255,0.025);
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 6px; padding: 7px 10px;
+            animation: pillIn 0.2s ease forwards;
+        }
+        .an-card.an-dmr { border-color: rgba(60,200,80,0.2); }
+        .an-card.an-tr  { border-color: rgba(90,170,255,0.2); }
+        .an-card.an-as  { border-color: rgba(255,165,80,0.2); }
+        .an-card.an-sdr { border-color: rgba(126,200,255,0.2); }
+        .an-card.an-ysf { border-color: rgba(210,168,255,0.2); }
+        .an-badge {
+            font-size: 9px; font-weight: 700;
+            padding: 2px 0; width: 36px; text-align: center;
+            border-radius: 3px; letter-spacing: 0.8px; text-transform: uppercase; flex-shrink: 0;
+            border: 1px solid transparent;
+        }
+        .an-badge.b-dmr { background:#1a2a1a; color:#3fb950; border-color:#2a4a2a; }
+        .an-badge.b-tr  { background:#1a1a2a; color:#5aabff; border-color:#2a2a4a; }
+        .an-badge.b-as  { background:#2a1a1a; color:#ffa657; border-color:#4a2a1a; }
+        .an-badge.b-sdr { background:#0d1a2a; color:#7ec8ff; border-color:#1a3a6a; }
+        .an-badge.b-ysf { background:#2a1a2a; color:#d2a8ff; border-color:#4a2a4a; }
+        .an-info { flex: 1; min-width: 0; }
+        .an-main { font-size: 13px; font-weight: 500; color: #ddd; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .an-sub  { font-size: 10px; color: #666; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .an-dur  { font-size: 11px; color: #3fb950; font-variant-numeric: tabular-nums; flex-shrink: 0; }
+        .an-dur.an-tr { color: #5aabff; }
+
+        /* ---- BOTTOM VOL BAR ---- */
+        .uni-vol-bar {
+            display: flex; align-items: center; gap: 8px;
+            padding: 7px 12px; flex-shrink: 0;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            background: var(--bg-header-bar);
+        }
+        .uni-vol-src {
+            font-size: 9px; font-weight: 700; letter-spacing: 0.8px;
+            color: #555; text-transform: uppercase; min-width: 32px; flex-shrink: 0;
+        }
+        .uni-vol-slider { flex: 1; height: 3px; accent-color: #388bfd; cursor: pointer; }
+        .uni-vol-pct {
+            font-size: 11px; color: #666;
+            min-width: 32px; text-align: right; font-variant-numeric: tabular-nums; flex-shrink: 0;
+        }
     </style>
 </head>
 <body>
 
-    <div class="header-bar">
-        <h1>&#9889; RADIO DISPATCHER</h1>
-        <span style="display:flex;align-items:center;gap:10px;">
-            <button id="audioOverlayBtn" onclick="toggleAudioOverlay()" title="Audio controls"
-                    style="background:#1a1a1a;border:1px solid #333;color:#ccc;border-radius:5px;
-                           padding:3px 9px;font-size:14px;cursor:pointer;">&#127911;</button>
-            <button onclick="openSettingsModal()" title="Settings"
-                    style="background:#1a1a1a;border:1px solid #333;color:#ccc;border-radius:5px;
-                           padding:3px 9px;font-size:14px;cursor:pointer;">&#9881;</button>
-            <button id="wakeLockBtn" onclick="toggleWakeLock()" title="Keep screen awake"
-                    style="background:#1a1a1a;border:1px solid #333;color:#666;border-radius:5px;
-                           padding:3px 9px;font-size:12px;cursor:pointer;display:none;">&#9728;</button>
+    <div class="uni-topbar">
+        <span class="uni-title">Dispatch</span>
+        <div class="uni-pills">
+            <div class="uni-pill" id="pill-dmr" onclick="pillToggle('dmr')" title="DMR — click to mute/unmute"><span class="u-dot"></span>DMR</div>
+            <div class="uni-pill" id="pill-as"  onclick="pillToggle('as')"  title="AllStar — click to mute/unmute"><span class="u-dot"></span>AS</div>
+            <div class="uni-pill" id="pill-tr"  onclick="pillToggle('tr')"  title="Trunk — click to mute/unmute"><span class="u-dot"></span>Trunk</div>
+            <div class="uni-pill" id="pill-sdr" onclick="pillToggle('sdr')" title="SDR — click to mute/unmute"><span class="u-dot"></span>SDR</div>
+            <div class="uni-pill" id="pill-ysf" onclick="pillToggle('ysf')" title="YSF — click to mute/unmute"><span class="u-dot"></span>YSF</div>
+        </div>
+        <div class="uni-topbar-right">
+            <button id="audioOverlayBtn" onclick="toggleAudioOverlay()" class="uni-icon-btn" title="Audio controls">&#127911;</button>
+            <button onclick="openSettingsModal()" class="uni-icon-btn" title="Settings">&#9881;</button>
+            <button id="wakeLockBtn" onclick="toggleWakeLock()" class="uni-icon-btn" title="Keep screen awake" style="display:none;">&#9728;</button>
             <span class="header-time" id="headerTime">--</span>
-        </span>
+        </div>
     </div>
 
     <div class="app-body" id="appBody">
@@ -2751,6 +2850,12 @@ HTML = '''
             <!-- PANELS -->
             <div class="panels">
 
+
+                <!-- ACTIVE NOW -->
+                <div id="activeNowWrap" class="active-now-wrap">
+                    <div class="an-label">Active now</div>
+                    <div id="an-cards" class="an-cards"></div>
+                </div>
 
                 <!-- UNIFIED RADIO SYSTEMS PANEL -->
                 <div class="rsys-panel">
@@ -3375,6 +3480,14 @@ HTML = '''
                 </div>
 
             </div>
+
+        <!-- BOTTOM VOL BAR -->
+        <div id="uniVolBar" class="uni-vol-bar">
+            <span id="uni-vol-src" class="uni-vol-src">DMR</span>
+            <input type="range" id="uni-vol-slider" class="uni-vol-slider" min="0" max="100" value="100"
+                   oninput="volBarChange(this.value)">
+            <span id="uni-vol-pct" class="uni-vol-pct">100%</span>
+        </div>
         </div>
     </div>
 
@@ -7206,6 +7319,200 @@ registerProcessor('pcm-ring-processor', PCMRingProcessor);
             const btn = document.getElementById('btnAsConnect');
             if (btn && !btn.disabled) allstarConnect();
         });
+
+    /* ========= UNIFIED UI ========= */
+    (function() {
+
+        /* ---- PILL MUTE TOGGLES ---- */
+        window.pillToggle = function(src) {
+            switch(src) {
+                case 'dmr': toggleMonitor();       break;
+                case 'as':  toggleAllstarAudio();  break;
+                case 'tr':  trToggleAudio();       break;
+                case 'sdr': sdrToggleAudio();      break;
+                case 'ysf': ysfToggleAudio();      break;
+            }
+            // pill state syncs back via MutationObserver watching audio-on class
+        };
+
+        window.updatePills = function() {
+            var rowMap = {
+                dmr: document.getElementById('dmrSection'),
+                as:  document.getElementById('asSidebarSection'),
+                tr:  document.getElementById('trSection'),
+                sdr: document.getElementById('sdrSection'),
+                ysf: document.getElementById('ysfSection')
+            };
+            for (var src in rowMap) {
+                var row  = rowMap[src];
+                var pill = document.getElementById('pill-' + src);
+                if (!row || !pill) continue;
+                var audioOn = row.classList.contains('audio-on');
+                var rx = row.classList.contains('rx-active') ||
+                         row.classList.contains('tr-active') ||
+                         row.classList.contains('as-rx');
+                pill.className = 'uni-pill';
+                if (!audioOn)    pill.classList.add('p-muted');
+                else if (rx)     pill.classList.add('p-rx');
+                else             pill.classList.add('p-on');
+            }
+        };
+
+        /* ---- ACTIVE NOW SECTION ---- */
+        var _anTimers = {};
+
+        function anFmt(secs) {
+            return Math.floor(secs/60) + ':' + String(Math.floor(secs%60)).padStart(2,'0');
+        }
+
+        function anInfo(src) {
+            switch(src) {
+                case 'dmr': {
+                    var call = (document.getElementById('dmrActiveCall') || {}).textContent || '';
+                    var mode = (document.getElementById('modeValue')    || {}).textContent || 'DMR';
+                    var tg   = (document.getElementById('tgValue')      || {}).textContent || '';
+                    var tgn  = (document.getElementById('tgValueName')  || {}).textContent || '';
+                    return { label:'DMR', main: call || 'Active',
+                             sub: mode + (tg?' · TG '+tg:'') + (tgn?' '+tgn:'') };
+                }
+                case 'tr': {
+                    var tg = (document.getElementById('trTgBadge')     || {}).textContent || '';
+                    var sy = (document.getElementById('trSystemBadge') || {}).textContent || '';
+                    return { label:'Trunk', main: tg || 'Active', sub: sy };
+                }
+                case 'as': {
+                    var nd = (document.getElementById('asDirectLinkNode') || {}).textContent || '';
+                    return { label:'AS', main: nd ? 'Node ' + nd : 'Active', sub: 'Allstar' };
+                }
+                case 'sdr': {
+                    var fr = (document.getElementById('sdrFreqBadge')  || {}).textContent || '';
+                    var lb = (document.getElementById('sdrLabelBadge') || {}).textContent || '';
+                    return { label:'SDR', main: fr ? fr + ' MHz' : 'Active', sub: lb };
+                }
+                case 'ysf': {
+                    var rf = (document.getElementById('ysfReflectorBadge') || {}).textContent || '';
+                    return { label:'YSF', main: rf || 'Active', sub: 'YSF Reflector' };
+                }
+            }
+            return { label: src.toUpperCase(), main:'Active', sub:'' };
+        }
+
+        function anUpdate(src, active) {
+            var el = document.getElementById('an-card-' + src);
+            if (active && !el) {
+                var info = anInfo(src);
+                var card = document.createElement('div');
+                card.id = 'an-card-' + src;
+                card.className = 'an-card an-' + src;
+                card.innerHTML =
+                    '<span class="an-badge b-' + src + '">' + info.label + '</span>' +
+                    '<div class="an-info">' +
+                        '<div class="an-main" id="an-main-' + src + '">' + info.main + '</div>' +
+                        '<div class="an-sub"  id="an-sub-'  + src + '">' + info.sub  + '</div>' +
+                    '</div>' +
+                    '<div class="an-dur' + (src==='tr'?' an-tr':'') + '" id="an-dur-' + src + '">0:00</div>';
+                document.getElementById('an-cards').appendChild(card);
+                var t0 = Date.now();
+                _anTimers[src] = setInterval(function() {
+                    var d = document.getElementById('an-dur-' + src);
+                    if (d) d.textContent = anFmt((Date.now() - t0) / 1000);
+                }, 1000);
+                anSyncWrap();
+                setVolBarSrc(src);
+            } else if (!active && el) {
+                clearInterval(_anTimers[src]);
+                delete _anTimers[src];
+                el.remove();
+                anSyncWrap();
+            } else if (active && el) {
+                var info = anInfo(src);
+                var m = document.getElementById('an-main-' + src);
+                var s = document.getElementById('an-sub-'  + src);
+                if (m) m.textContent = info.main;
+                if (s) s.textContent = info.sub;
+            }
+        }
+
+        function anSyncWrap() {
+            var w = document.getElementById('activeNowWrap');
+            if (!w) return;
+            var hasCards = document.getElementById('an-cards').children.length > 0;
+            if (hasCards) w.classList.add('has-cards');
+            else          w.classList.remove('has-cards');
+        }
+
+        var _rowSrcMap = {
+            dmrSection:       { src: 'dmr', cls: 'rx-active' },
+            asSidebarSection: { src: 'as',  cls: 'as-rx'     },
+            trSection:        { src: 'tr',  cls: 'tr-active'  },
+            sdrSection:       { src: 'sdr', cls: 'rx-active' },
+            ysfSection:       { src: 'ysf', cls: 'rx-active' }
+        };
+        var _rowActive = {};
+
+        function watchRows() {
+            for (var rowId in _rowSrcMap) {
+                (function(rowId) {
+                    var info = _rowSrcMap[rowId];
+                    var row  = document.getElementById(rowId);
+                    if (!row) return;
+                    _rowActive[rowId] = row.classList.contains(info.cls);
+                    var obs = new MutationObserver(function() {
+                        var now = row.classList.contains(info.cls);
+                        if (now !== _rowActive[rowId]) {
+                            _rowActive[rowId] = now;
+                            anUpdate(info.src, now);
+                        }
+                        updatePills();
+                    });
+                    obs.observe(row, { attributes: true, attributeFilter: ['class'] });
+                })(rowId);
+            }
+        }
+
+        /* ---- BOTTOM VOL BAR ---- */
+        var _volBarActive = 'dmr';
+        var _volBarMap = {
+            dmr: { slider: 'volSlider',     pct: 'volDisplay',     fn: 'setVolume'        },
+            as:  { slider: 'asVolSlider',   pct: 'asVolDisplay',   fn: 'setAllstarVolume' },
+            tr:  { slider: 'trVolSliderOv', pct: 'trVolDisplayOv', fn: 'setTrVolumeOv'   },
+            sdr: { slider: 'sdrVolSliderOv',pct: 'sdrVolDisplayOv',fn: 'sdrSetVolume'     },
+            ysf: { slider: 'ysfVolSliderOv',pct: 'ysfVolDisplayOv',fn: 'ysfSetVolume'     }
+        };
+
+        window.setVolBarSrc = function(src) {
+            if (!_volBarMap[src]) return;
+            _volBarActive = src;
+            var srcEl = document.getElementById('uni-vol-src');
+            var slEl  = document.getElementById('uni-vol-slider');
+            var pctEl = document.getElementById('uni-vol-pct');
+            if (srcEl) srcEl.textContent = src === 'as' ? 'AS' : src.toUpperCase();
+            var m = _volBarMap[src];
+            var origSlider = document.getElementById(m.slider);
+            var origPct    = document.getElementById(m.pct);
+            if (origSlider && slEl)  slEl.value = origSlider.value;
+            if (origPct    && pctEl) pctEl.textContent = origPct.textContent;
+        };
+
+        window.volBarChange = function(val) {
+            var pctEl = document.getElementById('uni-vol-pct');
+            var m = _volBarMap[_volBarActive];
+            if (!m) return;
+            var origSlider = document.getElementById(m.slider);
+            var origPct    = document.getElementById(m.pct);
+            if (origSlider) origSlider.value = val;
+            if (pctEl)      pctEl.textContent = val + '%';
+            if (origPct)    origPct.textContent = val + '%';
+            if (typeof window[m.fn] === 'function') window[m.fn](val);
+        };
+
+        document.addEventListener('DOMContentLoaded', function() {
+            watchRows();
+            updatePills();
+            setVolBarSrc('dmr');
+        });
+
+    })();
     </script>
 </body>
 </html>
