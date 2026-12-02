@@ -2448,8 +2448,9 @@ HTML = '''
             /* svh = small viewport height: excludes mobile browser chrome reliably */
             .app-body { height: calc(100svh - 42px); }
 
-            /* Panels fill the screen — flex chain must stay intact so log absorbs space */
-            .content  { flex: 1; min-height: 0; overflow: hidden; padding-bottom: 0; }
+            /* Panels fill the screen — flex chain must stay intact so log absorbs space.
+               padding-bottom clears the fixed .svc-strip-panel (~45px) so uniVolBar shows above it. */
+            .content  { flex: 1; min-height: 0; overflow: hidden; padding-bottom: 50px; }
             .panels   { padding: 0; gap: 0; }
 
             /* Larger tap targets on collapse headers */
