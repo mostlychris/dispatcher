@@ -7575,42 +7575,40 @@ registerProcessor('pcm-ring-processor', PCMRingProcessor);
             }).observe(el, { childList: true, characterData: true, subtree: true });
         }
 
-        /* Watch Trunk active TG — only log on actual active call, not scanning */
+        /* Watch Trunk — trigger on tr-active class being set, then read the badge */
         var _trTg = '';
         function watchTrTg() {
-            var el = document.getElementById('trTgBadge');
-            if (!el) return;
+            var row = document.getElementById('trSection');
+            if (!row) return;
             new MutationObserver(function() {
-                var tg = el.textContent.trim();
-                var row = document.getElementById('trSection');
-                var active = row && row.classList.contains('tr-active');
-                if (tg && tg !== '--' && active) {
-                    if (tg !== _trTg) {
+                var active = row.classList.contains('tr-active');
+                if (active) {
+                    var tg = (document.getElementById('trTgBadge') || {}).textContent.trim();
+                    if (tg && tg !== '--' && tg !== _trTg) {
                         _trTg = tg;
                         var sys = (document.getElementById('trSystemBadge') || {}).textContent || '';
                         addEntry('tr', (sys && sys !== '--' ? sys + ' · ' : '') + tg);
                     }
-                } else if (!active) { _trTg = ''; }
-            }).observe(el, { childList: true, characterData: true, subtree: true });
+                } else { _trTg = ''; }
+            }).observe(row, { attributes: true, attributeFilter: ['class'] });
         }
 
-        /* Watch SDR frequency — only log when receiver is active, not scanning */
+        /* Watch SDR — trigger on rx-active class being set, then read the badge */
         var _sdrFreq = '';
         function watchSdrFreq() {
-            var el = document.getElementById('sdrFreqBadge');
-            if (!el) return;
+            var row = document.getElementById('sdrSection');
+            if (!row) return;
             new MutationObserver(function() {
-                var freq = el.textContent.trim();
-                var row = document.getElementById('sdrSection');
-                var active = row && row.classList.contains('rx-active');
-                if (freq && freq !== '--' && active) {
-                    if (freq !== _sdrFreq) {
+                var active = row.classList.contains('rx-active');
+                if (active) {
+                    var freq = (document.getElementById('sdrFreqBadge') || {}).textContent.trim();
+                    if (freq && freq !== '--' && freq !== _sdrFreq) {
                         _sdrFreq = freq;
                         var label = (document.getElementById('sdrLabelBadge') || {}).textContent || '';
                         addEntry('sdr', freq + (label ? ' – ' + label : ''));
                     }
-                } else if (!active) { _sdrFreq = ''; }
-            }).observe(el, { childList: true, characterData: true, subtree: true });
+                } else { _sdrFreq = ''; }
+            }).observe(row, { attributes: true, attributeFilter: ['class'] });
         }
 
         /* Watch AllStar state changes */
