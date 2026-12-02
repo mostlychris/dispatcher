@@ -3142,6 +3142,31 @@ HTML = '''
                             <button onclick="closeSdrModal()"
                                     style="background:none;border:none;color:#888;font-size:20px;cursor:pointer;">✕</button>
                         </div>
+                        <!-- Active channel controls -->
+                        <div id="sdrModalCurrent" style="display:flex;align-items:center;gap:10px;
+                             padding:8px 10px;background:#111;border-radius:6px;margin-bottom:10px;flex-shrink:0;">
+                            <div style="flex:1;min-width:0;">
+                                <div style="font-size:9px;color:#556;letter-spacing:1px;text-transform:uppercase;margin-bottom:3px;">Active Channel</div>
+                                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                                    <span id="sdrModalFreq" style="font-size:13px;font-weight:bold;color:#7ec8ff;font-family:monospace;">--</span>
+                                    <span id="sdrModalLabel" style="font-size:11px;color:#888;"></span>
+                                    <span id="sdrModalHoldBadge" style="display:none;font-size:9px;font-weight:bold;
+                                          background:#003a00;border:1px solid #00aa00;color:#4f4;
+                                          border-radius:3px;padding:1px 5px;letter-spacing:0.5px;">HOLD</span>
+                                </div>
+                            </div>
+                            <div style="display:flex;gap:6px;flex-shrink:0;">
+                                <button id="sdrModalSkipBtn" onclick="sdrBarSkipToggle()"
+                                        style="background:#1a1a1a;border:1px solid #444;color:#aaa;
+                                               border-radius:4px;padding:4px 10px;font-size:11px;cursor:pointer;">⊘ Skip</button>
+                                <button id="sdrModalHoldBtn" onclick="sdrHoldToggle()"
+                                        style="background:#1a1a1a;border:1px solid #444;color:#aaa;
+                                               border-radius:4px;padding:4px 10px;font-size:11px;cursor:pointer;">🔒 Hold</button>
+                                <button id="sdrModalEditBtn" onclick="sdrBarEditCurrent()"
+                                        style="background:#1a1a1a;border:1px solid #444;color:#aaa;
+                                               border-radius:4px;padding:4px 10px;font-size:11px;cursor:pointer;">✎ Edit</button>
+                            </div>
+                        </div>
                         <!-- Bank toggles (populated by JS) -->
                         <div id="sdrBankPanel" style="display:none;margin-bottom:8px;flex-shrink:0;">
                             <div style="font-size:9px;color:#556;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:4px;">Scan Banks</div>
@@ -5154,11 +5179,44 @@ registerProcessor('pcm-ring-processor', PCMRingProcessor);
             // Wait for modal to render then trigger inline edit
             setTimeout(function() { sdrEditChannel(f); }, 50);
         }
+        var _sdrModalInterval = null;
+        function _syncSdrModalControls() {
+            var freqEl    = document.getElementById('sdrFreqBadge');
+            var labelEl   = document.getElementById('sdrLabelBadge');
+            var holdBadge = document.getElementById('sdrHoldBadge');
+            var skipBtn   = document.getElementById('sdrSkipBtn');
+            var holdBtn   = document.getElementById('sdrHoldBtn');
+            var editBtn   = document.getElementById('sdrBarEditBtn');
+            var mFreq     = document.getElementById('sdrModalFreq');
+            var mLabel    = document.getElementById('sdrModalLabel');
+            var mHold     = document.getElementById('sdrModalHoldBadge');
+            var mSkip     = document.getElementById('sdrModalSkipBtn');
+            var mHoldBtn  = document.getElementById('sdrModalHoldBtn');
+            var mEdit     = document.getElementById('sdrModalEditBtn');
+            if (mFreq  && freqEl)    mFreq.textContent   = freqEl.textContent || '--';
+            if (mLabel && labelEl)   mLabel.textContent  = labelEl.textContent;
+            if (mHold  && holdBadge) mHold.style.display = holdBadge.style.display;
+            if (mSkip  && skipBtn) {
+                mSkip.style.background  = skipBtn.style.background;
+                mSkip.style.borderColor = skipBtn.style.borderColor;
+                mSkip.style.color       = skipBtn.style.color;
+            }
+            if (mHoldBtn && holdBtn) {
+                mHoldBtn.style.background  = holdBtn.style.background;
+                mHoldBtn.style.borderColor = holdBtn.style.borderColor;
+            }
+            if (mEdit && editBtn) mEdit.style.display = editBtn.style.display;
+        }
         function openSdrModal() {
             document.getElementById('sdrModal').style.display = 'flex';
             fetch('/api/sdr/state').then(r => r.json()).then(d => _renderSdrChannels(d)).catch(() => {});
+            _syncSdrModalControls();
+            _sdrModalInterval = setInterval(_syncSdrModalControls, 500);
         }
-        function closeSdrModal()            { document.getElementById('sdrModal').style.display = 'none'; }
+        function closeSdrModal() {
+            document.getElementById('sdrModal').style.display = 'none';
+            if (_sdrModalInterval) { clearInterval(_sdrModalInterval); _sdrModalInterval = null; }
+        }
         function closeSdrModalIfBackdrop(e) { if (e.target===document.getElementById('sdrModal')) closeSdrModal(); }
 
         // ---- Wake Lock ----
