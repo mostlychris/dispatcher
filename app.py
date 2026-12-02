@@ -1704,7 +1704,6 @@ HTML = '''
             -webkit-backdrop-filter: var(--panel-blur);
         }
         .header-bar h1 { font-size: 14px; letter-spacing: 2px; color: var(--text-primary); }
-        .header-time   { font-size: 11px; color: var(--text-muted); }
 
         /* ---- MAIN LAYOUT ---- */
         .app-body { display: flex; flex-direction: column; gap: 0; height: calc(100vh - 42px); }
@@ -2760,7 +2759,6 @@ HTML = '''
             <button id="audioOverlayBtn" onclick="toggleAudioOverlay()" class="uni-icon-btn" title="Audio controls">&#127911;</button>
             <button onclick="openSettingsModal()" class="uni-icon-btn" title="Settings">&#9881;</button>
             <button id="wakeLockBtn" onclick="toggleWakeLock()" class="uni-icon-btn" title="Keep screen awake" style="display:none;">&#9728;</button>
-            <span class="header-time" id="headerTime">--</span>
         </div>
     </div>
 
@@ -5543,7 +5541,6 @@ registerProcessor('pcm-ring-processor', PCMRingProcessor);
                 document.getElementById('tgValueName').textContent = d.tg_name         || '';
                 document.getElementById('tgName').textContent      = d.tg_name         || '';
                 document.getElementById('connectedSince').textContent   = d.connected_since || '--';
-                document.getElementById('headerTime').textContent = timestamp();
                 const dmrBtn = document.getElementById('btnMonitor');
                 const dmrRxAndMonitoring = d.conn_state === 'rx' && dmrBtn.classList.contains('active');
                 ['btnMonitor', 'mobBtnDmrMonitor'].forEach(id => {
