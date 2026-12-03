@@ -7777,8 +7777,9 @@ registerProcessor('pcm-ring-processor', PCMRingProcessor);
                     if (tg && tg !== '--' && tg !== _trTg) {
                         _trTg = tg;
                         if (srcEnabled('tr')) {
-                            var sys = (document.getElementById('trSystemBadge') || {}).textContent || '';
-                            addEntry('tr', (sys && sys !== '--' ? sys + ' · ' : '') + tg);
+                            var sys      = (document.getElementById('trSystemBadge') || {}).textContent || '';
+                            var callTime = (document.getElementById('trTimeBadge')   || {}).textContent.trim();
+                            addEntry('tr', (sys && sys !== '--' ? sys + ' · ' : '') + tg, callTime || '');
                         }
                     }
                 } else { _trTg = ''; }
