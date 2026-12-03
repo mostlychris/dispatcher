@@ -2633,7 +2633,9 @@ HTML = '''
         .sf-item.sf-scan   .sf-dot { background: #a5b4fc; }
         .sf-item.sf-err    .sf-dot { background: #f88; }
         .sf-label { font-size: 10px; font-weight: 700; color: #555; letter-spacing: 0.5px; text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
-        .sf-state { font-size: 10px; color: #444; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; text-align: center; }
+        .sf-state { font-size: 10px; color: #444; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; }
+        .sf-state-row { display: flex; align-items: center; justify-content: center; gap: 4px; max-width: 100%; }
+        .sf-queue-ct { font-size: 9px; font-weight: 700; color: #5aabff; background: rgba(90,171,255,0.12); border: 1px solid rgba(90,171,255,0.3); border-radius: 3px; padding: 0 3px; flex-shrink: 0; white-space: nowrap; }
         .sf-item.sf-active .sf-label, .sf-item.sf-active .sf-state { color: #3cb860; }
         .sf-item.sf-scan   .sf-state { color: #a5b4fc; }
         .sf-item.sf-err    .sf-label, .sf-item.sf-err    .sf-state { color: #f88; }
@@ -2923,7 +2925,7 @@ HTML = '''
                     <div class="sf-sep"></div>
                     <div class="sf-item" id="sf-as" onclick="openAsModal()"><div class="sf-top"><span class="sf-dot"></span><span class="sf-label">AS</span></div><span class="sf-state" id="sf-as-state">Idle</span></div>
                     <div class="sf-sep"></div>
-                    <div class="sf-item" id="sf-tr" onclick="openTrModal()"><div class="sf-top"><span class="sf-dot"></span><span class="sf-label">Trunk</span></div><span class="sf-state" id="sf-tr-state">Idle</span></div>
+                    <div class="sf-item" id="sf-tr" onclick="openTrModal()"><div class="sf-top"><span class="sf-dot"></span><span class="sf-label">Trunk</span></div><div class="sf-state-row"><span class="sf-state" id="sf-tr-state">Idle</span><span id="trQueueCountFt" class="sf-queue-ct" style="display:none"></span></div></div>
                     <div class="sf-sep"></div>
                     <div class="sf-item" id="sf-sdr" onclick="openSdrModal()"><div class="sf-top"><span class="sf-dot"></span><span class="sf-label">SDR</span></div><span class="sf-state" id="sf-sdr-state">Offline</span></div>
                     <div class="sf-sep"></div>
@@ -3111,7 +3113,7 @@ HTML = '''
                     <span id="trLockedBadge" style="display:none;"></span>
                     <span id="trLockedTgBadge" style="display:none;"></span>
                     <span id="trPausedBadge" style="display:none;">PAUSED</span>
-                    <span id="trQueueCount" style="display:none;"></span>
+                    <span id="trQueueCount" class="sf-queue-ct" style="display:none;"></span>
                     <span id="trSkippedBadge" style="display:none;">SKIPPED</span>
                     <span id="trAvoidBtnLabel" style="display:none;"></span>
                     <button id="trPauseBtn" onclick="trPauseToggle()" style="display:none;">⏸</button>
@@ -6804,14 +6806,14 @@ registerProcessor('pcm-ring-processor', PCMRingProcessor);
             // Modal badge (text)
             const el = document.getElementById('trQueueBadge');
             el.textContent = _trQueue.length ? _trQueue.length + ' queued' + (_trPaused ? ' (paused)' : '') : '';
-            // Status bar badge (count number)
-            const cnt = document.getElementById('trQueueCount');
-            if (_trQueue.length) {
-                cnt.textContent = _trQueue.length;
-                cnt.style.display = '';
-            } else {
-                cnt.style.display = 'none';
-            }
+            // Section row badge + footer badge (count number)
+            const label = _trQueue.length ? '+' + _trQueue.length : '';
+            ['trQueueCount', 'trQueueCountFt'].forEach(function(id) {
+                const cnt = document.getElementById(id);
+                if (!cnt) return;
+                if (_trQueue.length) { cnt.textContent = label; cnt.style.display = ''; }
+                else { cnt.style.display = 'none'; }
+            });
         }
 
         // ---- Skip / Avoid ----
