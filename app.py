@@ -7650,8 +7650,13 @@ registerProcessor('pcm-ring-processor', PCMRingProcessor);
             ysf: { slider: 'ysfVolSliderOv',pct: 'ysfVolDisplayOv',fn: 'ysfSetVolume'     }
         };
 
+        var _volBarRowIds = { dmr: 'dmrSection', as: 'asSidebarSection', tr: 'trSection', sdr: 'sdrSection', ysf: 'ysfSection' };
+
         window.setVolBarSrc = function(src) {
             if (!_volBarMap[src]) return;
+            // Don't follow a source that is muted / not monitored
+            var row = document.getElementById(_volBarRowIds[src] || '');
+            if (row && !row.classList.contains('audio-on')) return;
             _volBarActive = src;
             var srcEl = document.getElementById('uni-vol-src');
             var slEl  = document.getElementById('uni-vol-slider');
