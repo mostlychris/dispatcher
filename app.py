@@ -7808,24 +7808,25 @@ registerProcessor('pcm-ring-processor', PCMRingProcessor);
             }).observe(row, { attributes: true, attributeFilter: ['class'] });
         }
 
-        /* Watch AllStar state changes */
+        /* Watch AllStar — trigger on as-rx class being set, then read node info */
         var _asKey = '';
         function watchAsState() {
-            var el = document.getElementById('asStateBadge');
-            if (!el) return;
+            var row = document.getElementById('asSidebarSection');
+            if (!row) return;
             new MutationObserver(function() {
-                var state = el.textContent.trim();
-                var node  = (document.getElementById('asDirectLinkNode') || {}).textContent || '';
-                var key = state + '|' + node;
-                if (state || node) {
+                var active = row.classList.contains('as-rx');
+                if (active) {
+                    var node = (document.getElementById('asDirectLinkNode') || {}).textContent.trim() ||
+                               (document.getElementById('asNodeBadge')      || {}).textContent.trim();
+                    var key = node || 'rx';
                     if (key !== _asKey) {
                         _asKey = key;
                         if (srcEnabled('as')) {
-                            addEntry('as', state + (node ? ' · ' + node : ''));
+                            addEntry('as', node ? 'Node ' + node : 'RX');
                         }
                     }
                 } else { _asKey = ''; }
-            }).observe(el, { childList: true, characterData: true, subtree: true, attributes: true });
+            }).observe(row, { attributes: true, attributeFilter: ['class'] });
         }
 
         /* Watch YSF — trigger on rx-active class, read callsign + reflector */
