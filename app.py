@@ -7898,7 +7898,11 @@ registerProcessor('pcm-ring-processor', PCMRingProcessor);
                 var offEl = document.getElementById('sdrOfflineBadge');
                 var isOff = offEl && offEl.style.display !== 'none';
                 var freq  = (document.getElementById('sdrFreqBadge') || {}).textContent || '';
-                sfSet('sf-sdr', 'sf-sdr-state', isOff ? 'sf-err' : rx ? 'sf-active' : on ? 'sf-scan' : '', isOff ? 'Offline' : rx ? (freq || 'Active') : on ? 'Scanning' : 'Muted');
+                var held  = typeof _sdrHoldFreq !== 'undefined' && _sdrHoldFreq;
+                var heldLabel = held ? ((typeof _sdrLastChannelData !== 'undefined' && (_sdrLastChannelData.channels[held] || {}).label) || held) : '';
+                var sdrCls = isOff ? 'sf-err' : rx ? 'sf-active' : (held || on) ? 'sf-scan' : '';
+                var sdrTxt = isOff ? 'Offline' : rx ? (freq || 'Active') : held ? ('🔒 ' + heldLabel) : on ? 'Scanning' : 'Muted';
+                sfSet('sf-sdr', 'sf-sdr-state', sdrCls, sdrTxt);
             }
             /* YSF */
             var ysfRow = document.getElementById('ysfSection');
