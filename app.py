@@ -2665,8 +2665,9 @@ HTML = '''
             transition: background 0.15s, border-color 0.15s, color 0.15s;
         }
         .uni-pill:hover { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.12); color: #888; }
-        .uni-pill.p-on { background: #0d1a2a; border-color: #2a4a7f; color: #7ec8ff; }
-        .uni-pill.p-muted { background: rgba(255,255,255,0.02); border-color: rgba(255,255,255,0.04); color: #3a3a3a; text-decoration: line-through; text-decoration-color: #555; }
+        .uni-pill.p-on { color: #7ec8ff; }
+        .uni-pill.p-muted { background: rgba(255,255,255,0.02); border-color: rgba(255,255,255,0.04); color: #3a3a3a; }
+        .uni-pill.p-rx { background: #0d1a2a; border-color: #2a4a7f; color: #7ec8ff; }
         .uni-pill .u-dot { width: 5px; height: 5px; border-radius: 50%; background: #333; flex-shrink: 0; transition: background 0.2s; }
         .uni-pill.p-on .u-dot { background: #3fb950; box-shadow: 0 0 4px #3fb950; }
         .uni-pill.p-rx .u-dot { background: #3fb950; box-shadow: 0 0 6px #3fb950; animation: txDotPulse 0.8s ease-in-out infinite; }
